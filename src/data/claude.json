@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-09-10T20:30:08.814Z",
+ "generatedAt": "2026-09-15T13:47:52.999Z",
  "days": {
   "2026-01-21": {
    "turns": 12,
@@ -678,11 +678,51 @@
    "model": "Fable 5.1"
   },
   "2026-09-10": {
-   "sessions": 4,
-   "turns": 216,
-   "inputTokens": 7914,
-   "outputTokens": 409850,
-   "cacheRead": 140390074,
+   "sessions": 5,
+   "turns": 223,
+   "inputTokens": 8174,
+   "outputTokens": 423089,
+   "cacheRead": 145754016,
+   "model": "Fable 5.1"
+  },
+  "2026-09-11": {
+   "sessions": 6,
+   "turns": 254,
+   "inputTokens": 12494,
+   "outputTokens": 442202,
+   "cacheRead": 78461680,
+   "model": "Fable 5.1"
+  },
+  "2026-09-12": {
+   "sessions": 2,
+   "turns": 4,
+   "inputTokens": 46,
+   "outputTokens": 2195,
+   "cacheRead": 81276,
+   "model": "Haiku 4.5"
+  },
+  "2026-09-13": {
+   "sessions": 2,
+   "turns": 9,
+   "inputTokens": 162,
+   "outputTokens": 5674,
+   "cacheRead": 359451,
+   "model": "Haiku 4.5"
+  },
+  "2026-09-14": {
+   "sessions": 8,
+   "turns": 571,
+   "inputTokens": 26794,
+   "outputTokens": 967278,
+   "cacheRead": 290162660,
+   "model": "Fable 5.1"
+  },
+  "2026-09-15": {
+   "sessions": 2,
+   "turns": 6,
+   "inputTokens": 140,
+   "outputTokens": 6332,
+   "cacheRead": 1673423,
    "model": "Fable 5.1"
   }
  }

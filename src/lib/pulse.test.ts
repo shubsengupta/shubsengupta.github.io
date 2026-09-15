@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { commitsOf, yearGrid, scale, renderGrid, readout, stats, availableYears, monthLabels, yearSummary, yearTotals, dayRows, mergeClaude, fmtTokens, eraOfYear, eraSpans, ERA_BOUNDS, type PulseData } from './pulse.ts';
+import { commitsOf, isPending, yearGrid, scale, renderGrid, readout, stats, availableYears, monthLabels, yearSummary, yearTotals, dayRows, mergeClaude, fmtTokens, eraOfYear, eraSpans, ERA_BOUNDS, type PulseData } from './pulse.ts';
 
 const data: PulseData = {
   generatedAt: '2026-09-04T00:00:00Z',
@@ -162,4 +162,25 @@ test('commitsOf falls back to the personal count for pre-Customer.io records', (
   assert.equal(commitsOf({ personal: 3, commits: 5 }), 5);
   assert.equal(commitsOf({ vidyard: 4 }), 0);
   assert.equal(commitsOf(undefined), 0);
+});
+
+test('days between the last sync and today render as pending, future days stay future', () => {
+  const svg = renderGrid(data, 2026, new Set(), { cell: 10, gap: 2, pendingFrom: '2026-09-04', today: '2026-09-06' });
+  assert.match(svg, /class="day is-pending" data-date="2026-09-05"[^>]*><rect class="bg pending"/);
+  assert.match(svg, /class="day is-pending" data-date="2026-09-06"/);
+  assert.match(svg, /class="day" data-date="2026-09-07"[^>]*><rect class="bg future"/);
+  assert.doesNotMatch(svg, /data-date="2026-09-03"[^>]*is-pending/);
+  assert.equal(isPending('2026-09-05', '2026-09-04', '2026-09-06'), true);
+  assert.equal(isPending('2026-09-05', undefined, '2026-09-06'), false);
+});
+
+test('a day with data is never pending even inside the sync window', () => {
+  const svg = renderGrid(data, 2026, new Set(), { cell: 10, gap: 2, pendingFrom: '2026-09-01', today: '2026-09-06' });
+  assert.doesNotMatch(svg, /is-pending" data-date="2026-09-01"/);
+});
+
+test('the grid follows the supplied today', () => {
+  const g = yearGrid(2026, '2026-09-15');
+  assert.equal(g.includes('2026-09-15'), true);
+  assert.equal(g.includes('2026-09-20'), false);
 });

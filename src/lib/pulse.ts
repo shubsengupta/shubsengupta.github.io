@@ -52,8 +52,8 @@ export function stackTotal(day: Day | undefined, hidden: Set<SourceKey>): number
   return STACK.reduce((n, k) => n + (hidden.has(k) ? 0 : day[k] ?? 0), 0);
 }
 
-export function yearGrid(year: number): string[] {
-  const today = todayISO();
+export function yearGrid(year: number, todayOverride?: string): string[] {
+  const today = todayOverride ?? todayISO();
   const endISO = year === Number(today.slice(0, 4)) ? today : `${year}-12-31`;
   let end = Date.parse(endISO + 'T00:00:00Z');
   end += (6 - new Date(end).getUTCDay()) * DAY_MS;
@@ -70,16 +70,20 @@ export function scale(data: PulseData, dates: string[], hidden: Set<SourceKey>):
   return Math.max(1, totals[Math.min(totals.length - 1, Math.floor(totals.length * 0.95))]);
 }
 
-export type GridOpts = { cell: number; gap: number; colFrom?: number; colTo?: number };
+export type GridOpts = { cell: number; gap: number; colFrom?: number; colTo?: number; pendingFrom?: string; today?: string };
+
+// Days from the last data sync through today are real days without numbers yet.
+export const isPending = (date: string, pendingFrom: string | undefined, today: string): boolean =>
+  !!pendingFrom && date >= pendingFrom && date <= today;
 
 // Columns are weeks (0..52). colFrom/colTo render a slice, x re-based to 0,
 // so the same data can be drawn as one strip or as stacked half-year strips.
 // Any activity fills at least half the cell; four steps cover the rest.
 export function renderGrid(data: PulseData, year: number, hidden: Set<SourceKey>, o: GridOpts): string {
-  const dates = yearGrid(year);
+  const today = o.today ?? todayISO();
+  const dates = yearGrid(year, today);
   const max = scale(data, dates, hidden);
   const step = o.cell + o.gap;
-  const today = todayISO();
   const colFrom = o.colFrom ?? 0;
   const colTo = o.colTo ?? 52;
   const baselineY = 7 * step - o.gap + 1.5;
@@ -93,8 +97,9 @@ export function renderGrid(data: PulseData, year: number, hidden: Set<SourceKey>
     const day = data.days[date];
     const total = stackTotal(day, hidden);
     const future = date > today;
+    const pending = !future && total === 0 && isPending(date, o.pendingFrom, today);
     const rects: string[] = [];
-    rects.push(`<rect class="bg${future ? ' future' : ''}" x="${x}" y="${y0}" width="${o.cell}" height="${o.cell}" rx="2"/>`);
+    rects.push(`<rect class="bg${future ? ' future' : ''}${pending ? ' pending' : ''}" x="${x}" y="${y0}" width="${o.cell}" height="${o.cell}" rx="2"/>`);
     if (total > 0) {
       const q = Math.ceil((4 * Math.min(total, max)) / max);
       const stackH = Math.max(3, Math.round((0.5 + 0.5 * (q / 4)) * o.cell));
@@ -112,7 +117,7 @@ export function renderGrid(data: PulseData, year: number, hidden: Set<SourceKey>
         rects.push(`<rect data-source="${k}" x="${x}" y="${yTop}" width="${o.cell}" height="${hh}" rx="${idx === visible.length - 1 ? 2 : 0}" fill="${ink}"/>`);
       });
     }
-    parts.push(`<g class="day" data-date="${date}" style="--c:${col - colFrom}">${rects.join('')}</g>`);
+    parts.push(`<g class="day${pending ? ' is-pending' : ''}" data-date="${date}" style="--c:${col - colFrom}">${rects.join('')}</g>`);
   });
   const width = (colTo - colFrom + 1) * step - o.gap;
   parts.push(`<line class="baseline" x1="0" x2="${width}" y1="${baselineY}" y2="${baselineY}"/>`);
@@ -133,8 +138,8 @@ export function formatDate(date: string): string {
   return `${DOW[d.getUTCDay()]} ${MON[d.getUTCMonth()]} ${d.getUTCDate()}`;
 }
 
-export function monthLabels(year: number, colFrom = 0, colTo = 52): Array<{ col: number; label: string }> {
-  const dates = yearGrid(year);
+export function monthLabels(year: number, colFrom = 0, colTo = 52, today?: string): Array<{ col: number; label: string }> {
+  const dates = yearGrid(year, today);
   const out: Array<{ col: number; label: string }> = [];
   const lastLabelCol = colTo === 52 ? colTo : colTo - 2; // labels overhang their column; keep them inside a slice
   let last = '';

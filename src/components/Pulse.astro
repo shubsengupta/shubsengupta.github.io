@@ -1,5 +1,7 @@
 ---
-import { renderGrid, gridHeight, readout, stats, availableYears, latestActive, monthLabels, yearTotals, eraSpans, fmtTokens, type PulseData, type SourceKey } from '../lib/pulse';
+import { renderGrid, gridHeight, availableYears, monthLabels, yearTotals, eraSpans, type PulseData, type SourceKey } from '../lib/pulse';
+import pulseJson from '../data/pulse.json';
+import claudeJson from '../data/claude.json';
 import cioMark from '../assets/brand/customerio.svg?raw';
 import claudeMark from '../assets/brand/claude.svg?raw';
 import vidhubMark from '../assets/brand/vidhub.svg?raw';
@@ -14,6 +16,9 @@ const year = years[0];
 const hidden = new Set<SourceKey>();
 const legend: SourceKey[] = ['cio', 'vidyard', 'indie', 'personal', 'agent'];
 const totals = yearTotals(data);
+// Days from the older of the two syncs onward have no numbers yet.
+const pendingFrom = [pulseJson.generatedAt, claudeJson.generatedAt].sort()[0].slice(0, 10);
+const builtToday = new Date().toISOString().slice(0, 10);
 const maxYear = Math.max(...totals.map((t) => t.total), 1);
 const eras = eraSpans(totals.map((t) => t.year));
 const eraTitle = (e: { from: number; to: number }) => (e.from === e.to ? String(e.from) : `${e.from} to ${e.to}`);
@@ -30,7 +35,7 @@ const weekdays = [{ row: 1, t: 'M' }, { row: 3, t: 'W' }, { row: 5, t: 'F' }];
 const dayLabels = weekdays.map((w) => `<text class="dow" x="${-GUTTER + 4}" y="${w.row * STEP + CELL - 2}">${w.t}</text>`).join('');
 
 ---
-<section class="pulse wrap" aria-label="GitHub activity" data-years={years.join(',')}>
+<section class="pulse wrap" aria-label="GitHub activity" data-years={years.join(',')} data-pending-from={pendingFrom} data-today={builtToday}>
   <div class="head">
     <div class="yearnav mono">
       <button class="step" data-step="1" aria-label="Earlier year">‹</button>
@@ -64,7 +69,7 @@ const dayLabels = weekdays.map((w) => `<text class="dow" x="${-GUTTER + 4}" y="$
         role="img"
         aria-labelledby="pulse-desc"
         tabindex={c.id === 'full' ? 0 : -1}
-        set:html={dayLabels + renderGrid(data, year, hidden, { cell: CELL, gap: GAP, colFrom: c.colFrom, colTo: c.colTo })}
+        set:html={dayLabels + renderGrid(data, year, hidden, { cell: CELL, gap: GAP, colFrom: c.colFrom, colTo: c.colTo, pendingFrom, today: builtToday })}
       />
     </div>
   ))}
@@ -103,7 +108,7 @@ const dayLabels = weekdays.map((w) => `<text class="dow" x="${-GUTTER + 4}" y="$
 </section>
 
 <script>
-  import { renderGrid, monthLabels, dayRows, formatDate, mergeClaude, type PulseData, type ClaudeData, type SourceKey } from '../lib/pulse';
+  import { renderGrid, monthLabels, dayRows, formatDate, mergeClaude, isPending, type PulseData, type ClaudeData, type SourceKey } from '../lib/pulse';
   import pulse from '../data/pulse.json';
   import claude from '../data/claude.json';
 
@@ -112,6 +117,13 @@ const dayLabels = weekdays.map((w) => `<text class="dow" x="${-GUTTER + 4}" y="$
   const tip = document.getElementById('pulse-tip')!;
   const yearEl = document.getElementById('pulse-year')!;
   const years = root.dataset.years!.split(',').map(Number);
+  const pendingFrom = root.dataset.pendingFrom;
+  // The visitor's calendar day, so the grid always runs up to today.
+  const localToday = () => {
+    const n = new Date();
+    return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}-${String(n.getDate()).padStart(2, '0')}`;
+  };
+  let today = localToday();
   const CELL = 11;
   const GAP = 3;
   const STEP = CELL + GAP;
@@ -127,9 +139,10 @@ const dayLabels = weekdays.map((w) => `<text class="dow" x="${-GUTTER + 4}" y="$
 
   function placeTip(date: string, anchor: Element) {
     const rows = dayRows(d, date);
+    const empty = isPending(date, pendingFrom, today) ? 'not synced yet' : 'no activity';
     tip.innerHTML = `<b>${formatDate(date)}</b>` + (rows.length
       ? rows.map((r) => `<span><i style="${r.ink ? `background:${r.ink}` : 'visibility:hidden'}"></i>${r.n} ${r.label}</span>`).join('')
-      : '<span class="quiet">no activity</span>');
+      : `<span class="quiet">${empty}</span>`);
     tip.hidden = false;
     const a = anchor.getBoundingClientRect();
     const r = root.getBoundingClientRect();
@@ -140,15 +153,15 @@ const dayLabels = weekdays.map((w) => `<text class="dow" x="${-GUTTER + 4}" y="$
   }
   const hideTip = () => { if (!pinned) tip.hidden = true; };
 
-  function paint() {
+  function paint(keepEnter = false) {
     const year = years[idx];
     for (const st of strips) {
       const colFrom = Number(st.dataset.colFrom);
       const colTo = Number(st.dataset.colTo);
       const grid = st.querySelector<SVGSVGElement>('.grid')!;
-      grid.classList.remove('enter');
-      grid.innerHTML = dayLabels + renderGrid(d, year, hidden, { cell: CELL, gap: GAP, colFrom, colTo });
-      st.querySelector('.months')!.innerHTML = monthLabels(year, colFrom, colTo).map((m) => `<text x="${m.col * STEP}" y="10">${m.label}</text>`).join('');
+      if (!keepEnter) grid.classList.remove('enter');
+      grid.innerHTML = dayLabels + renderGrid(d, year, hidden, { cell: CELL, gap: GAP, colFrom, colTo, pendingFrom, today });
+      st.querySelector('.months')!.innerHTML = monthLabels(year, colFrom, colTo, today).map((m) => `<text x="${m.col * STEP}" y="10">${m.label}</text>`).join('');
     }
     yearEl.textContent = String(year);
     root.querySelectorAll<HTMLButtonElement>('.step').forEach((b) => {
@@ -224,6 +237,14 @@ const dayLabels = weekdays.map((w) => `<text class="dow" x="${-GUTTER + 4}" y="$
   root.querySelectorAll<HTMLButtonElement>('.yr').forEach((b) => {
     b.addEventListener('click', () => gotoYear(Number(b.dataset.year)));
   });
+
+  // The page was laid out at build time; redraw if the visitor's day has moved on,
+  // and keep it moving for anyone who leaves the tab open past midnight.
+  if (today !== root.dataset.today) paint(true);
+  setInterval(() => {
+    const now = localToday();
+    if (now !== today) { today = now; paint(); }
+  }, 60_000);
 </script>
 
 <style>
@@ -257,6 +278,8 @@ const dayLabels = weekdays.map((w) => `<text class="dow" x="${-GUTTER + 4}" y="$
   .grid :global(.dow) { font-size: 8.5px; fill: var(--faint); font-family: var(--mono); }
   .grid :global(.bg) { fill: var(--surface); }
   .grid :global(.bg.future) { fill: transparent; }
+  .grid :global(.bg.pending) { fill: var(--surface-2); animation: breathe 2.4s ease-in-out infinite; animation-delay: calc(var(--c, 0) * 90ms); }
+  @keyframes breathe { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
   .grid :global(.baseline) { stroke: var(--ink); stroke-width: 1; opacity: 0.4; }
   .grid :global(.day rect) { transition: y 220ms cubic-bezier(.2,.7,.2,1), height 220ms cubic-bezier(.2,.7,.2,1); }
   .grid :global(.day:hover .bg), .grid :global(.day.focus .bg) { fill: var(--surface-2); stroke: var(--ink); stroke-width: 1; }
@@ -328,5 +351,6 @@ const dayLabels = weekdays.map((w) => `<text class="dow" x="${-GUTTER + 4}" y="$
   @media (prefers-reduced-motion: reduce) {
     .grid :global(.day rect), .src, .yr { transition: none; }
     .grid.enter :global(rect[data-source]) { animation: none; }
+    .grid :global(.bg.pending) { animation: none; opacity: 0.6; }
   }
 </style>

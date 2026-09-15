@@ -49,3 +49,14 @@ test('writing is wired but empty', async ({ page }) => {
   const rss = await page.request.get('/rss.xml');
   expect(rss.status()).toBe(200);
 });
+
+test('grid follows the visitor clock and marks unsynced days as pending', async ({ page }) => {
+  const ahead = new Date(Date.now() + 4 * 86400000);
+  await page.clock.install({ time: ahead });
+  await page.goto('/');
+  const iso = `${ahead.getFullYear()}-${String(ahead.getMonth() + 1).padStart(2, '0')}-${String(ahead.getDate()).padStart(2, '0')}`;
+  await expect(page.locator(`#pulse-svg .day[data-date="${iso}"]`)).toHaveCount(1);
+  await expect(page.locator('#pulse-svg .day.is-pending').first()).toBeAttached();
+  await page.locator(`#pulse-svg .day[data-date="${iso}"]`).hover();
+  await expect(page.locator('#pulse-tip')).toContainText('not synced yet');
+});

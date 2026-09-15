@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-09-10T20:30:07.533Z",
+ "generatedAt": "2026-09-15T13:47:51.755Z",
  "cutover": "2025-12-03",
  "sources": {
   "cio": {
@@ -4191,6 +4191,19 @@
    "cio": 2,
    "prs": 1,
    "agentPrs": 1
+  },
+  "2026-09-11": {
+   "cio": 1,
+   "prs": 1,
+   "agentPrs": 1
+  },
+  "2026-09-14": {
+   "cio": 5,
+   "commits": 3,
+   "aiCommits": 3,
+   "prs": 2,
+   "agentPrs": 2,
+   "model": "Fable 5.1"
   }
  },
  "years": {
@@ -4198,7 +4211,7 @@
    "reviews": 9
   },
   "2026": {
-   "reviews": 130
+   "reviews": 27
   }
  }
 }
