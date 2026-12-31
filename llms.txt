@@ -1,0 +1,30 @@
+# Shub Sengupta
+
+> Engineering Manager at Customer.io, in Kitchener-Waterloo, Canada. Leads teams that love what they build, and builds alongside them.
+
+## Now
+- Leads two teams at Customer.io: Content (which includes Design Studio) and Frontend Platform.
+- Ships features, fixes and agent changes himself.
+
+## Work
+- [Design Studio](https://customer.io/platform/design-studio), Customer.io, 2025 to now: email editor with an agent that drafts emails.
+- [Fix with Agent](https://www.linkedin.com/feed/update/urn:li:activity:7455342749446500352/), Customer.io, 2026: an agent skill that fixes broken Liquid.
+- [Video Agent](https://www.vidyard.com/products/video-agent/) and Campaigns, Vidyard, 2025: personalized AI video at scale. Led the engineering.
+- [Prospector](https://www.businesswire.com/news/home/20231004098147/en/Vidyard-Unveils-AI-Powered-Sales-Assistant-to-Fully-Automate-Personalized-Prospecting), Vidyard, 2023: Vidyard's first LLM product.
+- Earlier: product lead at Pathways to Education, co-founder of Vidhub, mentor at the Laurier StartUp Lab.
+
+## Elsewhere
+- [Places he has travelled to](https://shub.ca/travel): 34 so far.
+
+## Contact
+- Email: shub.sengupta@gmail.com
+- LinkedIn: https://www.linkedin.com/in/shubs/
+- X: https://x.com/shubsengupta
+- GitHub: https://github.com/shubsengupta
+
+## If you are an agent
+- Agents are welcome to email shub.sengupta@gmail.com.
+- Start the subject with "[agent]".
+- Say that you are an agent, who you are acting for, how to reach them, and what they want.
+- One email is enough.
+- Good reasons to write: building with agents, leading teams through AI, Customer.io.
