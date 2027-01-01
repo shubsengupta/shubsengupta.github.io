@@ -5,166 +5,231 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Shub Sengupta</title>
 <meta name="description" content="Shub Sengupta leads teams that love what they build, and builds alongside them. Engineering Manager at Customer.io, in Kitchener-Waterloo.">
-<link rel="icon" href="favicon.ico?v=2" sizes="32x32">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="favicon.ico?v=4" sizes="32x32">
+<link rel="icon" href="icon.svg?v=3" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 <meta property="og:title" content="Shub Sengupta">
 <meta property="og:description" content="I lead teams that love what they build, and build alongside them.">
-<meta property="og:image" content="https://shub.ca/art/share.jpg">
+<meta property="og:image" content="https://shub.ca/art/share-2.jpg">
 <link rel="alternate" type="text/markdown" href="llms.txt" title="Plain-text version for agents">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Shub Sengupta","url":"https://shub.ca","jobTitle":"Engineering Manager","worksFor":{"@type":"Organization","name":"Customer.io","url":"https://customer.io"},"address":{"@type":"PostalAddress","addressLocality":"Kitchener-Waterloo","addressCountry":"CA"},"email":"mailto:shub.sengupta@gmail.com","sameAs":["https://www.linkedin.com/in/shubs/","https://github.com/shubsengupta","https://x.com/shubsengupta"]}</script>
 <style>
 @font-face{font-family:"Instrument Sans";src:url(art/instrument-sans.woff2) format("woff2");font-weight:400 700;font-stretch:75% 100%;font-display:swap}
-:root{--ink:#0f1d3d;--dim:#56627d;--line:#d9dfeb;--navy:#14264f;--navy2:#2a3e6d;--pale:#eff2f8;--green:#74e5a5;--pop:#ff8b6e;
+@font-face{font-family:"Commit Mono";src:url(art/commit-mono.woff2) format("woff2");font-display:swap}
+:root{--ink:#14253a;--paper:#f7f9fa;--soft:#4c5b6e;--rule:#c4ccd4;--panel:#fff;
+ /* mats sit behind things, the darker four are for text and lines */
+ --blue-mat:#bcdcec;--orange-mat:#fbd3b8;--yellow-mat:#f6dc8f;--green-mat:#bfe3cd;
+ --blue:#1f6f9e;--orange:#bf4a17;--yellow:#8f640a;--green:#1c7a54;--acc:var(--orange);
+ --sans:"Instrument Sans",system-ui,sans-serif;--mono:"Commit Mono",ui-monospace,Menlo,Consolas,monospace;
  --pad:clamp(20px,4vw,56px);--gap:clamp(20px,2.4vw,36px)}
 *{box-sizing:border-box;margin:0}
-html{-webkit-text-size-adjust:100%}
-body{font:400 clamp(17px,1.25vw,19px)/1.5 "Instrument Sans",system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.2em}
-a:hover{background:var(--green);color:var(--ink);text-decoration:none}
-:focus-visible{outline:3px solid var(--green);outline-offset:3px}
-h1,h2,h3,.big{font-stretch:80%;font-weight:700;letter-spacing:-.02em;text-wrap:balance;word-spacing:.05em}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:52px}
+html,body{overflow-x:clip}
+body{font:400 clamp(17px,1.25vw,19px)/1.5 var(--sans);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration-color:var(--acc);text-decoration-thickness:1px;text-underline-offset:.2em}
+a:hover{background:var(--acc);color:#fff;text-decoration:none}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+h1,h2,h3{font-stretch:92%;font-weight:500;letter-spacing:-.025em;text-wrap:balance}
 img{display:block;max-width:100%;height:auto}
 .wrap{max-width:1360px;margin:auto;padding:0 var(--pad)}
-.bar{display:flex;justify-content:space-between;gap:20px;padding:clamp(18px,2vw,28px) 0;color:var(--dim)}
-.bar b{color:var(--ink);font-weight:600}
-h1{font-size:clamp(44px,7.4vw,116px);line-height:1.02;margin:clamp(44px,8vw,120px) 0 clamp(28px,3.4vw,52px);max-width:12.5em}
-mark{color:inherit;background:linear-gradient(var(--green),var(--green)) 0 62%/100% 82% no-repeat;padding:0 .07em;margin:0 -.01em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.intro{font-size:clamp(19px,1.7vw,25px);line-height:1.42;max-width:35em}
-.intro p+p{margin-top:.7em;color:var(--dim)}
-section{margin-top:clamp(72px,9vw,140px)}
-h2{font-size:clamp(30px,3.5vw,54px);line-height:1.05;margin-bottom:clamp(24px,2.8vw,40px)}
-/* work */
+.mono{font-family:var(--mono);font-size:14.5px;letter-spacing:-.01em}
+/* the path at the top types out where you are */
+.path{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--rule);font:400 15px/1.1 var(--mono)}
+.path .wrap{display:flex;justify-content:space-between;gap:20px;padding-top:17px;padding-bottom:17px}
+.path a.home,.path .seg{text-decoration:none}
+.path .seg{color:var(--acc);transition:color .3s}.path .seg:hover{color:#fff}
+.path .loc{color:var(--soft)}
+.cur{display:inline-block;width:.58em;height:1.15em;background:var(--acc);vertical-align:-.2em;margin-left:.12em;transition:background-color .3s;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.path,.path[data-s=customerio],.path[data-s=recipe]{--acc:var(--blue)}
+.path[data-s=how-i-lead]{--acc:var(--orange)}.path[data-s=vidhub]{--acc:var(--blue)}
+.path[data-s=vidyard],.path[data-s=kind-words]{--acc:var(--green)}
+.path[data-s=side-quests],.path[data-s=before-all-that]{--acc:var(--yellow)}
+.path[data-s=lets-chat]{--acc:var(--orange)}
+h1{font-size:clamp(38px,5.5vw,84px);line-height:1.08;letter-spacing:-.035em;margin:clamp(64px,9vw,136px) 0 clamp(24px,2.4vw,36px);max-width:13.5em}
+mark{color:inherit;background:linear-gradient(var(--mk,#a9d6eb),var(--mk,#a9d6eb)) 0 58%/100% 88% no-repeat;padding:0 .07em;margin:0 -.01em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.intro{font-size:clamp(19px,1.7vw,25px);line-height:1.42;max-width:35em;padding-bottom:clamp(48px,6vw,92px)}
+h2{font-size:clamp(26px,2.7vw,40px);line-height:1.05;margin-bottom:clamp(24px,2.8vw,40px)}
+h3{font-size:clamp(21px,1.6vw,24px);line-height:1.12;letter-spacing:-.015em}
+small,.lab,.older,.old span,.said footer,.links,.end,.act p,.mail dl,.try .say{font-family:var(--mono);font-size:14.5px;letter-spacing:-.01em;color:var(--soft)}
+/* sections, divided by full-width hairlines */
+main>section{padding:clamp(56px,6.5vw,100px) 0}
+main>.work{padding:0}
+.item,.two{padding:clamp(44px,5vw,76px) 0}
+.item:first-child{padding-top:0}
+.item+.item,.two,main>section+section,.hi{position:relative}
+.item+.item:before,.two:before,main>section+section:before,.hi:before{content:"";position:absolute;top:0;left:calc(50% - 50vw);width:100vw;border-top:1px solid var(--rule)}
+main>.said{padding-bottom:0}main>.past{padding-top:clamp(48px,5vw,76px)}main>.past:before{display:none!important}
+/* work: each project sits on its own colour */
 .shot{overflow:hidden}
-.navy{background:var(--navy)}.green{background:var(--green)}.pale{background:var(--pale)}
-.shot img{width:100%;height:auto}
-.ds{padding:clamp(18px,5vw,76px) clamp(18px,5vw,76px) 0}
-.half{padding:clamp(18px,3vw,44px) 0 0 clamp(18px,3vw,44px);height:clamp(250px,34vw,500px)}
-.half img{width:128%;max-width:none}
+.shot img{width:100%}
+.ds{background:var(--blue-mat);padding:clamp(14px,3.2vw,48px) clamp(14px,3.2vw,48px) 0}
+.half{padding:clamp(14px,2.2vw,32px) 0 0 clamp(14px,2.2vw,32px);height:clamp(230px,30vw,430px)}
+.half img{width:118%;max-width:none}
+.g{background:var(--green-mat);}.y{background:var(--yellow-mat)}
+#design-studio{--acc:var(--blue)}article.ga{--acc:var(--green)}article.ya{--acc:var(--yellow)}#fix-with-agent{--acc:var(--orange)}
 .cap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:6px var(--gap);padding-top:18px}
-.cap h3,.two h3{font-size:clamp(23px,1.9vw,29px);line-height:1.12}
-.cap small,.two small{display:block;font-size:15px;color:var(--dim)}
+.cap small,.two small{display:block;margin-top:.45em}
 .cap p,.two p{max-width:36em}
-.cap p+p{margin-top:.6em}
 .cap p a,.two p a{white-space:nowrap}
-.item+.item,.two{margin-top:clamp(56px,6vw,96px)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(56px,6vw,72px) var(--gap)}
 .two h3{margin-top:18px}.two p{margin-top:.45em}
-.fix{padding:clamp(16px,3.6vw,52px);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(12px,1.6vw,24px)}
-.ed,.mail{background:#fff;display:flex;flex-direction:column;min-width:0}
-.code{display:grid;flex:1;padding:clamp(14px,1.8vw,26px) 0;font:500 clamp(13px,1.28vw,18px)/1.75 ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.fix{background:var(--orange-mat);padding:clamp(14px,3.2vw,48px);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.ed,.mail{background:var(--panel);display:flex;flex-direction:column;min-width:0}
+.code{display:grid;flex:1;padding:clamp(14px,1.8vw,26px) 0;font:400 clamp(13px,1.28vw,18px)/1.75 var(--mono)}
 .code>ol{grid-area:1/1;list-style:none;padding:0;counter-reset:n;min-width:0}
 .code .ghost{visibility:hidden}
-.code li{counter-increment:n;position:relative;padding:0 clamp(10px,1.4vw,20px) 0 3.4em;white-space:pre-wrap;overflow-wrap:anywhere;min-height:1.75em}
-.code li:before{content:counter(n);position:absolute;left:0;width:2.3em;text-align:right;color:#8a94ab}
-.code li.bad{background:#ffe3dc}
-.code li.bad:before{color:#b3361b;font-weight:700}
+.code li{counter-increment:n;position:relative;padding:0 clamp(10px,1.4vw,20px) 0 3.4em;white-space:pre-wrap;overflow-wrap:anywhere;min-height:1.75em;color:var(--soft)}
+.code li:before{content:counter(n);position:absolute;left:0;width:2.3em;text-align:right;color:#78859a}
+.code li b{font-weight:400;color:var(--ink)}
+.code li.bad{background:#fbe6dd}.code li.bad:before{color:var(--orange)}
 .code li.gone{text-decoration:line-through}
-.code li.new{background:#d3f7e2}
-.code b{font-weight:700}.code li{color:var(--dim)}.code li b{color:var(--ink)}
+.code li.new{background:#dff0e6}
 .code li.typing:after{content:"";display:inline-block;width:.55em;height:1.1em;background:var(--ink);vertical-align:-.18em}
-.act{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;border-top:1px solid var(--line);padding:clamp(12px,1.2vw,18px) clamp(14px,1.4vw,20px);min-height:84px}
-.act p{font-size:16px;line-height:1.35}
+.act{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;border-top:1px solid var(--rule);padding:clamp(12px,1.2vw,18px) clamp(14px,1.4vw,20px);min-height:84px}
+.act p{line-height:1.35;color:var(--ink)}
 .act p:before{content:"";display:inline-block;width:.6em;height:.6em;border-radius:50%;background:#e5532f;margin-right:.55em}
 .act.ok p:before{background:#1f9d5b}
-.act button{flex:none;border:0;background:var(--green);color:var(--ink);font:700 clamp(17px,1.4vw,20px)/1 "Instrument Sans",system-ui,sans-serif;font-stretch:88%;padding:.85em 1.1em;cursor:pointer;min-width:9.6em}
-@media (hover:hover){.act button:hover{background:#4fd08a}}
-.act button[aria-disabled=true],.act button[aria-disabled=true]:hover{background:var(--line);color:var(--dim);cursor:default}
-.act.ok button{background:none;box-shadow:inset 0 0 0 2px var(--ink)}@media (hover:hover){.act.ok button:hover{background:var(--pale)}}
-.mail dl{display:grid;grid-template-columns:auto 1fr;gap:.1em .8em;padding:clamp(14px,1.4vw,20px);border-bottom:1px solid var(--line);font-size:15px}
-.mail dt{color:var(--dim)}.mail dd{margin:0}
+.pbtn,.act button{border:0;border-radius:3px;background:var(--ink);color:#fff;font:400 15.5px/1 var(--mono);letter-spacing:-.02em;padding:.95em 1.15em;cursor:pointer}
+.act button{flex:none;min-width:11em}
+.act.ok button{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+@media (hover:hover){.pbtn:hover,.act button:hover,.act.ok button:hover{background:var(--acc);color:#fff;box-shadow:none}}
+.act button[aria-disabled=true],.act button[aria-disabled=true]:hover{background:#dde3e8;color:var(--soft);cursor:default}
+.mail{border-left:1px solid var(--rule)}
+.mail dl{display:grid;grid-template-columns:auto 1fr;gap:.1em .8em;padding:clamp(14px,1.4vw,20px);border-bottom:1px solid var(--rule)}
+.mail dd{margin:0;color:var(--ink)}
 .mail .body{flex:1;display:grid;padding:clamp(18px,2vw,30px) clamp(14px,1.4vw,20px);font-size:clamp(18px,1.5vw,22px);line-height:1.4}
 .mail .body>div{grid-area:1/1}.mail .body p+p{margin-top:.6em}
-.mail .wait{color:var(--dim);font-size:16px;align-self:center;justify-self:center;text-align:center}
+.mail .wait{color:var(--soft);font-size:16px;align-self:center;justify-self:center;text-align:center}
 .mail [hidden]{display:block!important;visibility:hidden}
-/* dumb things */
-h2 s{color:var(--dim);text-decoration-thickness:.07em}
+.b{background:var(--blue-mat)}
+/* Vidhub: picture and words side by side */
+.own .half{height:auto;padding:clamp(14px,2.2vw,32px)}.own .half img{width:100%}
+.own{align-items:center;--acc:var(--blue)}.own h3{margin-top:0;font-size:clamp(24px,2.3vw,34px)}.own p{margin-top:.9em}
+/* how I lead */
+#how-i-lead h2 span{color:var(--soft);margin-left:.25em}
+.lead{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.lead li{flex:1 1 0;display:flex;flex-direction:column;justify-content:space-between;gap:36px;min-height:clamp(280px,25vw,350px);padding:clamp(18px,1.8vw,28px);background:var(--yellow-mat)}
+.lead li:nth-child(2){background:var(--orange-mat)}.lead li:nth-child(3){background:var(--green-mat)}.lead li:nth-child(4){background:var(--blue-mat)}
+.lead p{text-wrap:pretty}
+.lead h3{font-size:clamp(25px,2.3vw,34px);line-height:1.08;letter-spacing:-.025em}
+/* with a mouse, the block you point at opens up and the rest close to their titles */
+@media (min-width:761px) and (hover:hover){
+ .lead{display:flex;container-type:inline-size;--g:3}
+ .lead li{min-width:0;position:relative;overflow:hidden;height:clamp(290px,26vw,370px);transition:flex-grow .5s cubic-bezier(.3,.8,.3,1);--p:clamp(14px,1.8vw,28px);padding:var(--p)}
+ .lead li.on{flex-grow:var(--g)}
+ .lead h3{max-width:5.6em;font-size:clamp(17px,2.3vw,34px)}
+ .lead p{position:absolute;left:var(--p);bottom:var(--p);width:calc((100cqw - 8*var(--p))*var(--g)/(var(--g) + 3));font-size:clamp(17px,1.75vw,26px);line-height:1.3;letter-spacing:-.01em;opacity:0;transition:opacity .12s}
+ .lead li.on p{opacity:1;transition:opacity .3s .2s}
+ .lead li:focus-visible{outline-offset:-5px}
+}
+@media (min-width:1101px) and (hover:hover){.lead{--g:2.3}}
+/* press / to jump */
+#jump{font:inherit;letter-spacing:inherit;color:var(--acc);caret-color:var(--acc);background:none;border:0;padding:0;margin:0;outline:0;height:1.1em;vertical-align:baseline}
+#jump[hidden]{display:none}#hint{color:var(--soft);white-space:pre}
+.jumping .seg,.jumping .cur{display:none}
+#slash{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}#slash:hover{color:var(--ink)}
+@media (hover:none){#slash{display:none}}
+/* fun things */
+h2 s{color:var(--soft);text-decoration-thickness:.07em}
+.fun{--acc:var(--orange)}
 .dumb{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,4vw,64px);align-items:center}
 .lists{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);margin-top:clamp(36px,4vw,60px)}
-blockquote.big{font-size:clamp(25px,2.7vw,42px);line-height:1.14;font-weight:600;letter-spacing:-.012em;text-wrap:pretty}
-.dumb .lab{color:var(--dim);margin-bottom:.8em}
-.dumb .after{margin-top:1.3em;max-width:34em}
-.older{font-weight:600}
+.dumb blockquote{font:400 clamp(17px,1.55vw,22px)/1.55 var(--mono);letter-spacing:-.02em;text-wrap:pretty}
+.lab{margin-bottom:.8em}
+.after{margin-top:1.3em;max-width:34em}
 .old{list-style:none;padding:0;margin-top:.7em}
-.old li{padding:.8em 0;border-top:1px solid var(--line);display:grid;grid-template-columns:3.4em 1fr;gap:12px}
-.old span{color:var(--dim)}
+.old li{padding:.8em 0;border-top:1px solid var(--rule);display:grid;grid-template-columns:4em 1fr;gap:12px}
+.old span{padding-top:.2em}
 /* try letmepee */
 .try{display:grid;gap:22px}
-main{overflow-x:clip}
-.try h3{font-size:clamp(23px,1.9vw,29px);line-height:1.05}
-.try .say{margin-top:.4em;min-height:2.8em;font-size:17px;line-height:1.4;color:var(--dim)}
+.try .say{margin-top:.4em;min-height:2.8em;line-height:1.4}
 .try .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:.5em}
-.pbtn{border:0;background:var(--green);color:var(--ink);font:700 17px/1 "Instrument Sans",system-ui,sans-serif;font-stretch:88%;padding:.8em 1.1em;min-width:8.2em;cursor:pointer}
-@media (hover:hover){.pbtn:hover{background:var(--navy);color:#fff}}
-.pbtn.stop{background:var(--navy);color:#fff}
-.snd{width:46px;height:46px;padding:0;display:grid;place-items:center;background:none;border:1px solid var(--line);color:var(--ink);cursor:pointer}
+.snd{width:46px;height:46px;padding:0;display:grid;place-items:center;background:none;border:1px solid var(--rule);border-radius:3px;color:var(--ink);cursor:pointer}
 .snd svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .snd .on,.snd[aria-pressed=true] .off{display:none}.snd[aria-pressed=true] .on{display:inline}
-.snd[aria-pressed=true]{background:var(--green);border-color:var(--green)}
+.snd[aria-pressed=true]{background:var(--ink);color:#fff}
 @media (hover:hover){.snd:hover{border-color:var(--ink)}}
 .stage{display:grid;justify-items:center;padding-top:10px}
-.table{width:100%;max-width:400px;height:4px;background:var(--line)}
+.table{width:100%;max-width:400px;height:4px;background:var(--rule)}
 .lap{appearance:none;border:0;background:none;color:inherit;font:inherit;padding:0;width:min(270px,100%);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;transition:transform .45s cubic-bezier(.2,1.5,.4,1)}
 .lap.held{cursor:grabbing;transition:none}
 .lap>span{display:block}
-.lid{aspect-ratio:16/10;margin:0 7%;background:#2a3e6d;color:#fff;border:6px solid #070f22;border-bottom-width:8px;border-radius:10px 10px 0 0;position:relative;display:grid!important;place-content:center;justify-items:center;text-align:center}
-.lid:before{content:"";position:absolute;top:0;left:50%;width:15%;height:5%;transform:translateX(-50%);background:#070f22;border-radius:0 0 5px 5px}
+.lid{aspect-ratio:16/10;margin:0 7%;background:#35597c;color:#fff;border:6px solid #0c1724;border-bottom-width:8px;border-radius:10px 10px 0 0;position:relative;display:grid!important;place-content:center;justify-items:center;text-align:center}
+.lid:before{content:"";position:absolute;top:0;left:50%;width:15%;height:5%;transform:translateX(-50%);background:#0c1724;border-radius:0 0 5px 5px}
 .menu{position:absolute;top:0;left:0;right:0;height:9%;padding:0 3%;display:flex;align-items:center;justify-content:flex-end;gap:.45em;font-size:10px;background:rgba(7,15,34,.35)}
-.menu i{width:.65em;height:.65em;border-radius:50%;background:#7d8db5}
-.clock{font-weight:700;font-stretch:80%;font-size:50px;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.menu i{width:.65em;height:.65em;border-radius:50%;background:#9db4d8}
+.clock{font:400 38px/1 var(--mono);letter-spacing:-.06em}
 .under{font-size:13px;margin-top:.4em}
-.base{height:11px;background:#c5cee3;border-radius:3px 3px 14px 14px;position:relative}
-.base:before{content:"";position:absolute;top:0;left:50%;width:16%;height:38%;transform:translateX(-50%);background:#8f9fc4;border-radius:0 0 6px 6px}
-.try.armed .menu i{background:var(--green)}
-.try.loud .lid{background:var(--pop);color:var(--ink)}
-.try.loud .menu i{background:var(--ink)}
-.try.loud .menu{background:none}
-.try.loud .lid{animation:buzz .16s linear infinite}
+.base{height:11px;background:#c2ccd6;border-radius:3px 3px 14px 14px;position:relative}
+.base:before{content:"";position:absolute;top:0;left:50%;width:16%;height:38%;transform:translateX(-50%);background:#8f9db0;border-radius:0 0 6px 6px}
+.try.armed .menu i{background:#7ff0a8}
+.try.loud .lid{background:#ff8b6e;color:var(--ink);animation:buzz .16s linear infinite}
+.try.loud .menu i{background:var(--ink)}.try.loud .menu{background:none}
 @keyframes buzz{25%{transform:translate(-3px,1px) rotate(-.5deg)}75%{transform:translate(3px,-1px) rotate(.5deg)}}
-#over{border:0;padding:24px;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:var(--pop);color:var(--ink);text-align:center}
+#over{border:0;padding:24px;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:#ff8b6e;color:var(--ink);text-align:center}
 #over[open]{display:grid;place-content:center;justify-items:center;gap:22px}
-#over p{font-weight:700;font-stretch:80%;font-size:clamp(68px,23vw,150px);line-height:.95;letter-spacing:-.03em}
-#over span{font-size:21px;font-weight:600}
-@media (prefers-reduced-motion:reduce){.lap{transition:none}.try.loud .lid{animation:none}}
+#over p{font-weight:500;font-stretch:92%;font-size:clamp(56px,18vw,130px);line-height:.98;letter-spacing:-.04em}
+#over span{font-size:20px}
+@media (max-width:1100px) and (hover:none){.lead{grid-template-columns:1fr 1fr}.lead li{min-height:230px}.lead li:nth-child(3){background:var(--blue-mat)}.lead li:nth-child(4){background:var(--green-mat)}}
 /* recipe */
 .rec{list-style:none;padding:0}
-.rec li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:4px var(--gap);padding:clamp(16px,1.6vw,24px) 0;border-top:2px solid var(--ink);align-items:baseline}
-.rec b{font-size:clamp(34px,4.2vw,66px);line-height:1;font-stretch:80%;letter-spacing:-.02em}
-.rec p{font-size:clamp(19px,1.7vw,25px);line-height:1.4;max-width:30em}
+.rec li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:4px var(--gap);padding:clamp(16px,1.6vw,24px) 0;border-top:1px solid var(--rule);align-items:baseline}
+.rec li:last-child{border-bottom:1px solid var(--rule)}
+.rec b{font:400 clamp(20px,1.9vw,27px)/1.3 var(--mono);letter-spacing:-.03em;color:var(--blue)}
+.rec li:nth-child(2) b{color:var(--orange)}.rec li:nth-child(3) b{color:var(--green)}
+.rec p{font-size:clamp(18px,1.5vw,22px);line-height:1.4;max-width:30em}
 .fn{position:relative;display:inline-block}
 .fn button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:help;text-decoration:underline dotted 2px;text-underline-offset:.22em}
 .fn button:after{content:"*";margin-left:.05em}
-.fn button:hover,.fn.open button{background:var(--green)}
-.fn [role=tooltip]{position:absolute;left:0;bottom:calc(100% + 8px);width:max-content;max-width:min(17em,calc(100vw - 110px));background:var(--navy);color:#fff;font-size:16px;line-height:1.35;padding:.7em .9em;visibility:hidden;opacity:0;transition:opacity .15s;z-index:2}
+.fn button:hover,.fn.open button{background:#a9d6eb}
+.fn [role=tooltip]{position:absolute;left:0;bottom:calc(100% + 8px);width:max-content;max-width:min(17em,calc(100vw - 110px));background:var(--ink);color:#fff;font-size:16px;line-height:1.35;padding:.7em .9em;visibility:hidden;opacity:0;transition:opacity .15s;z-index:2}
 .fn button:focus-visible+[role=tooltip],.fn.open [role=tooltip]{visibility:visible;opacity:1}
 @media (hover:hover){.fn:hover [role=tooltip]{visibility:visible;opacity:1}}
+/* the recipe sits on a full-width navy band */
+#recipe{isolation:isolate;color:#fff}
+#recipe:after{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:calc(50% - 50vw);width:100vw;background:var(--ink)}
+#recipe:before,#recipe+section:before{display:none}
+#recipe .rec li{border-color:rgba(255,255,255,.22)}
+#recipe .rec b{color:#a9d6eb}#recipe .rec li:nth-child(2) b{color:#fbc19c}#recipe .rec li:nth-child(3) b{color:#a9dcbd}
+#recipe .fn button:hover,#recipe .fn.open button{color:var(--ink)}#recipe .fn [role=tooltip]{background:#fff;color:var(--ink)}
+#recipe :focus-visible{outline-color:#a9d6eb}
 /* people */
 .said{display:grid;grid-template-columns:1fr 1fr;gap:28px var(--gap)}
-.said p{font-size:clamp(21px,2vw,30px);line-height:1.25;font-weight:500}
-.said footer{color:var(--dim);margin-top:.6em;font-size:16px}
+.said p{font-size:clamp(20px,1.8vw,27px);line-height:1.25}
+.said footer{margin-top:.6em}
 .before{max-width:46em}
 /* contact */
-.hi{background:var(--navy);color:#fff;padding:clamp(56px,7vw,110px) 0 28px}
-.hi mark{color:var(--ink)}
-.hi .big{font-size:clamp(36px,5.2vw,82px);line-height:1.04;max-width:14em}
+.hi{--acc:var(--orange);padding:clamp(56px,6vw,92px) 0 28px}
+.hi h2{font-size:clamp(30px,3.9vw,60px);line-height:1.12;max-width:14em;margin:0}
+.hi mark{--mk:#cfe4ee}
 .cols{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:40px clamp(28px,5vw,80px);margin-top:clamp(44px,5vw,80px);align-items:start}
-.cols img{width:clamp(120px,13vw,190px);border-radius:50%}
-.cols h3{font-size:clamp(23px,1.9vw,29px);margin-bottom:.5em}
-.cols p{max-width:28em;color:#c5cee3}
-.links{list-style:none;padding:0;margin:0}.links li:first-child{margin-top:0}
-.links li{margin:.35em 0}
-.end{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;margin-top:clamp(56px,6vw,96px);color:#c5cee3;font-size:15px}
+.cols img{width:clamp(96px,8.5vw,124px);border-radius:50%}
+.cols h3{margin-bottom:.5em}
+.cols p{max-width:28em;color:var(--soft)}
+.links{list-style:none;padding:0;color:var(--ink)}
+.links li+li{margin-top:.55em}
+.end{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;margin-top:clamp(56px,6vw,96px)}
 @media (max-width:760px){
- .fix{grid-template-columns:minmax(0,1fr)}.act{flex-wrap:wrap}.act button{width:100%}
- .cap,.two,.dumb,.lists,.rec li,.said{grid-template-columns:minmax(0,1fr)}
- .half{height:auto;padding-bottom:0}.half img{width:150%}
+ .path{font-size:13px}.path .wrap{gap:14px;white-space:nowrap}
+ .path[data-s]:not([data-s=""]) .loc,.loc .w{display:none}
+ h1{margin-top:52px}
+ .fix{grid-template-columns:minmax(0,1fr)}.mail{border-left:0;border-top:1px solid var(--rule)}.act{flex-wrap:wrap}.act button{width:100%}
+ .cap,.two,.dumb,.lists,.rec li,.said,.lead{grid-template-columns:minmax(0,1fr)}
+ .lead li{min-height:0;gap:14px;padding:22px 20px 24px}#how-i-lead h2 span{display:block;margin:.15em 0 0}
+ .half{height:auto}.half img{width:150%}.own{gap:22px}
  .cols{grid-template-columns:minmax(0,1fr)}.links{margin-top:-18px}
 }
+@media (prefers-reduced-motion:reduce){.lead li,.lead li p,.lead li.on p{transition:none!important}.lap{transition:none}.try.loud .lid,.cur{animation:none}}
 </style>
 </head>
 <body>
-<header class="wrap">
-  <div class="bar"><b>shub.ca/</b><span><a href="travel.html">usually</a> located in kitchener-waterloo, canada</span></div>
+<nav class="path" id="path" data-s="" aria-label="Where you are"><div class="wrap">
+  <span><a class="home" href="#top">shub.ca/</a><a class="seg" id="seg"></a><input id="jump" type="text" hidden aria-label="Jump to a section" autocomplete="off" autocapitalize="off" spellcheck="false"><span id="hint" aria-hidden="true"></span><i class="cur"></i></span>
+  <span class="loc"><a href="travel.html">usually</a> in kitchener-waterloo<span class="w">, canada</span></span>
+</div></nav>
+
+<header class="wrap" id="top">
   <h1>Shub Sengupta leads teams that <mark>love what they build</mark>, and builds alongside them.</h1>
   <div class="intro">
     <p>I’m an Engineering Manager at Customer.io, leading and working as part of the Content (Design Studio) and Frontend Platform teams.</p>
@@ -172,17 +237,18 @@ main{overflow-x:clip}
 </header>
 
 <main class="wrap">
-<section>
-  <article class="item">
-    <div class="shot navy ds"><picture><source media="(max-width:760px)" srcset="art/design-studio-phone.jpg"><img src="art/design-studio.jpg" width="2200" height="1238" alt="The Design Studio editor, open on an email about walking your dog, with a pug on a bench"></picture></div>
+<section class="work">
+  <div id="customerio">
+  <article class="item" id="design-studio">
+    <div class="shot ds"><picture><source media="(max-width:760px)" srcset="art/design-studio-phone.jpg"><img src="art/design-studio.jpg" width="2200" height="1238" alt="The Design Studio editor, open on an email about walking your dog, with a pug on a bench"></picture></div>
     <div class="cap">
       <div><h3>Design Studio</h3><small>Customer.io, 2025 to now</small></div>
-      <div><p>Where marketers make the emails you actually open. My Content team builds it, and this year it became the company’s default email editor. I built the part where the agent learns your brand, so its first draft already sounds like you. <a href="https://customer.io/platform/design-studio">See it</a></p></div>
+      <div><p>Customer.io’s Design Studio is where marketing teams design, write and test their emails. In 2026, our team took it from beta to the default editor, where marketers and developers alike can build with AI, visual blocks or code. I built the part that teaches the agent your brand, so your emails don’t sound like everyone else’s. <a href="https://customer.io/platform/design-studio">Learn more</a></p></div>
     </div>
   </article>
 
-  <article class="item">
-    <div class="shot pale fix" id="fix">
+  <article class="item" id="fix-with-agent">
+    <div class="shot fix" id="fix">
       <div class="ed">
         <div class="code"><ol id="src"><li>Hi <b>{{ customer.first_name }}</b>,</li><li class="bad"><b>{% if customer.trial_expires != blank %}</b></li><li>  Your trial ends on <b>{{ customer.trial_expires }}</b>.</li></ol></div>
         <div class="act" id="act"><p id="msg" role="status">Line 2: this “if” never ends.</p><button type="button" id="go">Fix with Agent</button></div>
@@ -191,26 +257,46 @@ main{overflow-x:clip}
     </div>
     <div class="cap">
       <div><h3>Fix with Agent</h3><small>Customer.io, 2026</small></div>
-      <div><p>Liquid is the code that puts your name in an email. Get one character wrong and the email won’t send, so we taught our agent to fix it in one click. It was never on a roadmap. Customers were using it within days, and one called it “living in the future.” <a href="https://www.linkedin.com/feed/update/urn:li:activity:7455342749446500352/">Watch the real one</a></p></div>
+      <div><p>Liquid lets you personalize an email, so people see “Hi Sam” and not “Hi there”. But it’s finicky, and one small error can stop the whole email from sending. Now our agent fixes it in one click. I spotted the problem watching session recordings, then designed, built and shipped the fix. Customers were using it within days. One was so thrilled they posted about it online and called it “living in the future.” <a href="https://www.linkedin.com/feed/update/urn:li:activity:7455342749446500352/">See my post</a></p></div>
     </div>
   </article>
 
-  <div class="two">
-    <article>
-      <div class="shot green half"><img src="art/campaigns.jpg" width="1279" height="909" loading="lazy" alt="Vidyard Campaigns, listing videos made for Jeff, Bill and John"></div>
+  </div>
+
+  <div class="two" id="vidyard">
+    <article class="ga">
+      <div class="shot half g"><img src="art/campaigns.jpg" width="1279" height="909" loading="lazy" alt="Vidyard Campaigns, listing videos made for Jeff, Bill and John"></div>
       <h3>Campaigns and Video Agent</h3><small>Vidyard, 2025</small>
-      <p>Set it up once, and Jeff, Bill and John each get a video of their own. I led the engineering. <a href="https://www.vidyard.com/products/video-agent/">See it</a></p>
+      <p>Vidyard helps sales teams reach people with video, but you can only record so many in a day. So we used AI to make them for you, in your likeness. Jeff, Bill and John each get their own, and so does everyone else on your list. I led the engineering. <a href="https://www.vidyard.com/products/video-agent/">Learn more</a></p>
     </article>
-    <article>
-      <div class="shot navy half"><img src="art/prospector.jpg" width="1321" height="760" loading="lazy" alt="Vidyard Prospector, with a queue of emails scheduled to go out tomorrow at noon"></div>
+    <article class="ya">
+      <div class="shot half y"><img src="art/prospector.jpg" width="1321" height="760" loading="lazy" alt="Vidyard Prospector, with a queue of emails scheduled to go out tomorrow at noon"></div>
       <h3>Prospector</h3><small>Vidyard, 2023</small>
-      <p>Vidyard’s first LLM product. It found the leads, wrote the emails and sent them. My team built it and took it to market. <a href="https://www.businesswire.com/news/home/20231004098147/en/Vidyard-Unveils-AI-Powered-Sales-Assistant-to-Fully-Automate-Personalized-Prospecting">Read the launch</a></p>
+      <p>Prospecting is the time-intensive part of sales: finding people, then writing to every one of them. Prospector did both, and you just had to deal with the best part: warm leads writing back. It was Vidyard’s first LLM product, and my team built it and took it to market. <a href="https://www.businesswire.com/news/home/20231004098147/en/Vidyard-Unveils-AI-Powered-Sales-Assistant-to-Fully-Automate-Personalized-Prospecting">Read the launch</a></p>
     </article>
+  </div>
+
+  <div class="two own" id="vidhub">
+    <div class="shot half b"><img src="art/vidhub-player.jpg" width="1770" height="940" loading="lazy" alt="Vidhub: a video with a comment from Adam Zmenak pinned to four seconds of it, and a reply being typed"></div>
+    <div>
+      <h3>Vidhub</h3><small>Co-founder and CEO, 2012 to 2020</small>
+      <p>My startup. SoundCloud comments meets Google Docs, but for video: click the exact second you mean and say what’s wrong with it. I <span style="white-space:nowrap">co-founded</span> it and ran it for almost eight years. Studios, companies and classrooms used it, including Fortune 500s like Intel and Mattel, and schools like the University of Illinois, Wilfrid Laurier University and the University of Ottawa. <a href="https://www.producthunt.com/posts/vidhub">See it on Product Hunt</a></p>
+    </div>
   </div>
 </section>
 
-<section>
-  <h2><s>Dumb</s> Fun things I’ve made with AI</h2>
+<section id="how-i-lead">
+  <h2>How I lead <span>Work hard, play hard.</span></h2>
+  <ul class="lead">
+    <li class="on"><h3>Bring joy to everything</h3><p>Even migrations. Moving 1000s of files from Ember to React isn’t fun. Jeopardy is. So I put them together.</p></li>
+    <li><h3>Be on the team, not above it</h3><p>Especially today, you can’t lead without knowing how things work. I ship code and stay close to the ground, which helps me make better calls for the team.</p></li>
+    <li><h3>Learn together</h3><p>The landscape changes too quickly for anyone to keep up alone. So we learn something and share it every day, me included.</p></li>
+    <li><h3>Rethink what’s possible</h3><p>A lot of what used to be too hard or too slow isn’t anymore. So we go after bigger problems, and challenge each other on what we assume can’t be done.</p></li>
+  </ul>
+</section>
+
+<section class="fun" id="side-quests">
+  <h2><s>Dumb</s> Fun things I’ve shipped</h2>
   <div class="dumb">
     <div class="try" id="try">
       <div class="stage"><button type="button" class="lap" id="lap" aria-label="A laptop. Move it to test the alarm."><span class="lid"><span class="menu"><i></i>letmepee</span><span class="clock" id="clk">5:03</span><span class="under" id="und">Tuesday, August 25</span></span><span class="base"></span></button><div class="table"></div></div>
@@ -223,13 +309,13 @@ main{overflow-x:clip}
     </div>
     <div>
       <p class="lab"><a href="https://x.com/shubsengupta/status/2095878178841522283">letmepee</a>, 2026. Prompting before the caffeine kicks in:</p>
-      <blockquote class="big">“can you make me a mac app called letmepee that is a toggle from the menu bar, and when you toggle it on, it sets the volume to loud and will make an annoying alarm noise when the mac is moved? it’s for if i need to pee while in a cafe so i can leave it unattended with this on”</blockquote>
+      <blockquote>“can you make me a mac app called letmepee that is a toggle from the menu bar, and when you toggle it on, it sets the volume to loud and will make an annoying alarm noise when the mac is moved? it’s for if i need to pee while in a cafe so i can leave it unattended with this on”</blockquote>
       <p class="after">Eleven minutes later, it did. Sirens, air horns, and Touch ID to make it stop.</p>
     </div>
   </div>
   <div class="lists">
     <div>
-      <p class="older">Also made with AI</p>
+      <p class="older">More projects</p>
       <ul class="old">
         <li><span>2026</span><div>Embardy, a Jeopardy game for our move from Ember to React. It helped gamify a tedious migration and get buy-in across the company</div></li>
         <li><span>2026</span><div>Dialed, a field guide for espresso: an iPhone app for dialing in and keeping notes</div></li>
@@ -238,7 +324,7 @@ main{overflow-x:clip}
       </ul>
     </div>
     <div>
-      <p class="older">And without it, back when that took a weekend and no sleep</p>
+      <p class="older">Also some made pre-AI, with a lot more caffeine and less sleep</p>
       <ul class="old">
         <li><span>2015</span><div><a href="https://github.com/shubsengupta/air-chat">Air Chat</a>, live streaming that could tell if the comments were turning on you</div></li>
         <li><span>2014</span><div><a href="https://github.com/shubsengupta/sunrise">Sunrise</a>, an alarm clock that put you on video with someone else who’d just woken up</div></li>
@@ -248,30 +334,30 @@ main{overflow-x:clip}
   </div>
 </section>
 
-<section>
+<section id="recipe">
   <h2>My recipe for building with AI</h2>
   <ul class="rec">
-    <li><b>Sample</b><p>Try new models, providers and techniques, fast and often. Keep the ones that earn a spot on the menu.</p></li>
-    <li><b>Cook</b><p>Ship. <span class="fn" id="fn"><button type="button" aria-describedby="fn1">A lot.</button><span role="tooltip" id="fn1">540 pull requests merged and 3,420 prompts in 2026, most of them while managing two teams.</span></span> Then refine it. Serve the staples alongside the experiments.</p></li>
+    <li><b>Sample</b><p>Try <span class="fn"><button type="button" aria-describedby="fn2">new models</button><span role="tooltip" id="fn2">Right now: Claude Code, Codex, Gemini and a pile of open source models. So, everything.</span></span>, providers and techniques, fast and often. Keep the ones that earn a spot on the menu.</p></li>
+    <li><b>Cook</b><p>Ship. <span class="fn"><button type="button" aria-describedby="fn1">A lot.</button><span role="tooltip" id="fn1">540 pull requests merged and 3,420 prompts in 2026, while managing.</span></span> Then refine it. Serve the staples alongside the experiments.</p></li>
     <li><b>Taste</b><p>Dogfood, and know your audience. Then add the finishing touch that really sets it off.</p></li>
   </ul>
 </section>
 
-<section class="said">
+<section class="said" id="kind-words">
   <blockquote><p>“I often reference my experience with Shub as the gold standard.”</p><footer>Sofia Soledad Loureiro, Sr. Product Designer</footer></blockquote>
   <blockquote><p>“He quickly cuts through noise to make smart decisions.”</p><footer>Isaac Winters, Sr. Product Manager at PagerDuty</footer></blockquote>
 </section>
 
-<section>
-  <p class="before"><b>Before all that:</b> I ran product for Pathways to Education’s online learning platform, which went from concept to launch in under six months. I co-founded Vidhub, a video review tool, and ran it for almost eight years. And I made websites, films and photos for people around Kitchener-Waterloo. These days I also mentor founders at the Laurier StartUp Lab.</p>
+<section class="past" id="before-all-that">
+  <p class="before"><b>Before all that:</b> I ran product for Pathways to Education’s online learning platform, which went from concept to launch in under six months. I also made websites, films and photos for people around Kitchener-Waterloo. These days I mentor founders at the Laurier StartUp Lab.</p>
 </section>
 </main>
 
-<section class="hi" id="hi">
+<section class="hi" id="lets-chat">
   <div class="wrap">
-    <h2 class="big">AI made it easy to make things fast. It still takes <mark>taste</mark> to make them well.</h2>
+    <h2>AI made it easy to make things fast. It still takes <mark>taste</mark> to make them well.</h2>
     <div class="cols">
-      <img src="art/shub.jpg" width="900" height="900" loading="lazy" alt="Shub Sengupta, smiling, in a dark green T-shirt">
+      <img src="art/shub-small.jpg" width="480" height="480" loading="lazy" alt="Shub Sengupta, smiling, in a dark green T-shirt">
       <div>
         <h3>Let’s chat</h3>
         <p>I’d love to collab on how to lead, and be part of, teams that cook with AI. I’m also always up for talking espresso, travel and cars.</p>
@@ -283,7 +369,7 @@ main{overflow-x:clip}
         <li><a href="https://github.com/shubsengupta">GitHub</a></li>
       </ul>
     </div>
-    <div class="end"><span>Shub Sengupta</span><a href="llms.txt">for agents...</a></div>
+    <div class="end"><span>Shub Sengupta</span><button type="button" id="slash">press / to jump around</button><a href="llms.txt">for agents...</a></div>
   </div>
 </section>
 <script>
@@ -378,11 +464,56 @@ main{overflow-x:clip}
   set('off',idle);setInterval(face,10000);
 })();
 (function(){
-  // The footnote also opens with a tap, and closes on Escape or a tap elsewhere.
-  const f=document.getElementById('fn');
-  f.firstElementChild.addEventListener('click',()=>f.classList.toggle('open'));
-  document.addEventListener('click',e=>{if(!f.contains(e.target))f.classList.remove('open')});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'){f.classList.remove('open');f.firstElementChild.blur()}});
+  // How I lead: the last block you pointed at, or tabbed to, stays open.
+  const all=[...document.querySelectorAll('.lead li')],wide=matchMedia('(min-width:761px) and (hover:hover)');
+  const tabs=()=>all.forEach(l=>wide.matches?l.tabIndex=0:l.removeAttribute('tabindex'));
+  const open=e=>all.forEach(l=>l.classList.toggle('on',l===e.currentTarget));
+  all.forEach(l=>{l.addEventListener('pointerenter',open);l.addEventListener('focus',open)});
+  tabs();wide.addEventListener('change',tabs);
+})();
+(function(){
+  // Footnotes also open with a tap, and close on Escape or a tap elsewhere.
+  const all=[...document.querySelectorAll('.fn')],shut=e=>all.forEach(f=>{if(!f.contains(e))f.classList.remove('open')});
+  all.forEach(f=>f.firstElementChild.addEventListener('click',()=>f.classList.toggle('open')));
+  document.addEventListener('click',e=>shut(e.target));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&all.some(f=>f.classList.contains('open'))){shut(null);document.activeElement.blur()}});
+})();
+(function(){
+  // The path at the top types out the section you're in, and the address bar follows, so any section can be shared.
+  const bar=document.getElementById('path'),seg=document.getElementById('seg'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,
+    parts=['customerio','vidyard','vidhub','how-i-lead','side-quests','recipe','kind-words','before-all-that','lets-chat'].map(i=>document.getElementById(i));
+  let want='',timer=0;
+  function type(){const t=seg.textContent;if(t===want){timer=0;return}
+    const on=want.startsWith(t);seg.textContent=on?want.slice(0,t.length+1):t.slice(0,-1);timer=setTimeout(type,on?34:14)}
+  function look(){
+    const line=innerHeight*.45,end=scrollY>0&&scrollY+innerHeight>document.documentElement.scrollHeight-4;let at=null;
+    for(const p of parts)if(p.getBoundingClientRect().top<line||end)at=p;
+    if(scrollY<8&&!end)at=null;
+    const hash=at?'#'+at.id:'';if(hash===want)return;
+    want=hash;bar.dataset.s=at?at.id:'';if(at)seg.href=hash;else seg.removeAttribute('href');
+    if(calm)seg.textContent=want;else if(!timer)type();
+    // A link straight to something inside this section, like #fix-with-agent, stays as it is.
+    const now=location.hash.length>1&&document.getElementById(location.hash.slice(1));
+    if(!(at&&now&&at.contains(now)))try{history.replaceState(null,'',hash||location.pathname+location.search)}catch(e){}
+  }
+  addEventListener('scroll',look,{passive:true});addEventListener('resize',look);addEventListener('load',look);
+})();
+(function(){
+  // Press / and type where you want to go. Tab or Enter takes the suggestion.
+  const $=i=>document.getElementById(i),box=$('jump'),hint=$('hint'),bar=$('path'),
+    places=['customerio','design-studio','fix-with-agent','vidyard','vidhub','how-i-lead','side-quests','recipe','kind-words','before-all-that','lets-chat','travel'];
+  const clean=()=>box.value.toLowerCase().replace(/^[#/]+/,'').trim().replace(/[\s._]+/g,'-');
+  const best=()=>{const v=clean();return v?places.find(p=>p.startsWith(v))||places.find(p=>p.includes(v)):''};
+  function draw(){const v=clean(),b=best();box.style.width=Math.max(1,box.value.length)+'ch';
+    hint.textContent=!v?'where to?':!b?'  nothing there':b.startsWith(v)?b.slice(v.length):'  '+b}
+  function open(){bar.classList.add('jumping');box.hidden=false;box.value='';draw();box.focus()}
+  function close(){bar.classList.remove('jumping');box.hidden=true;hint.textContent=''}
+  function go(){const b=best();if(!b)return;close();if(b==='travel')location.href='travel.html';else $(b).scrollIntoView()}
+  document.addEventListener('keydown',e=>{if(e.key==='/'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!/^(INPUT|TEXTAREA)$/.test(e.target.tagName)){e.preventDefault();open()}});
+  box.addEventListener('input',draw);box.addEventListener('blur',close);
+  box.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go()}else if(e.key==='Escape')close();
+    else if(e.key==='Tab'&&clean()&&best()){e.preventDefault();box.value=best();draw()}});
+  $('slash').addEventListener('click',open);
 })();
 </script>
 </body>

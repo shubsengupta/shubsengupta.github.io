@@ -8,10 +8,19 @@
 
 ## Work
 - [Design Studio](https://customer.io/platform/design-studio), Customer.io, 2025 to now: email editor with an agent that drafts emails.
-- [Fix with Agent](https://www.linkedin.com/feed/update/urn:li:activity:7455342749446500352/), Customer.io, 2026: an agent skill that fixes broken Liquid.
+- [Fix with Agent](https://www.linkedin.com/feed/update/urn:li:activity:7455342749446500352/), Customer.io, 2026: an agent skill that fixes broken Liquid. Spotted, designed, built and shipped by Shub.
 - [Video Agent](https://www.vidyard.com/products/video-agent/) and Campaigns, Vidyard, 2025: personalized AI video at scale. Led the engineering.
 - [Prospector](https://www.businesswire.com/news/home/20231004098147/en/Vidyard-Unveils-AI-Powered-Sales-Assistant-to-Fully-Automate-Personalized-Prospecting), Vidyard, 2023: Vidyard's first LLM product.
-- Earlier: product lead at Pathways to Education, co-founder of Vidhub, mentor at the Laurier StartUp Lab.
+- Vidhub, co-founder and CEO, 2012 to 2020: time-coded video review for studios, companies and classrooms, including Intel, Mattel, the University of Illinois, Wilfrid Laurier University and the University of Ottawa. [Product Hunt](https://www.producthunt.com/posts/vidhub)
+- Earlier: product lead at Pathways to Education. Now also a mentor at the Laurier StartUp Lab.
+
+## How he leads
+- Brings joy to everything, even migrations. On the team, not above it: ships code and stays close to the ground. Learns and shares every day. Rethinks what's possible now that AI has changed it.
+
+## Side quests
+- letmepee: a Mac app that sounds an alarm when your laptop is moved.
+- Embardy: a Jeopardy game for a migration from Ember to React.
+- Dialed: an iPhone app for dialing in espresso and keeping notes.
 
 ## Elsewhere
 - [Places he has travelled to](https://shub.ca/travel): 34 so far.
