@@ -493,7 +493,7 @@ h2 s{color:var(--soft);text-decoration-thickness:.07em}
     const line=innerHeight*.45,end=scrollY>0&&scrollY+innerHeight>document.documentElement.scrollHeight-4;let at=null;
     for(const p of parts)if(p.getBoundingClientRect().top<line||end)at=p;
     if(scrollY<8&&!end)at=null;
-    if(held&&held.p&&Math.abs(held.t.getBoundingClientRect().top-52)<6)at=held.p;
+    if(held&&held.p){const y=held.t.getBoundingClientRect().top;if(Math.abs(y-52)<6||end&&y>0)at=held.p}
     const hash=at?'#'+at.id:'';if(hash===want)return;
     want=hash;bar.dataset.s=at?at.id:'';if(at)seg.href=hash;else seg.removeAttribute('href');
     if(calm)seg.textContent=want;else if(!timer)type();
