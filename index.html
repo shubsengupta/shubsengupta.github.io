@@ -42,7 +42,7 @@ img{display:block;max-width:100%;height:auto}
 .cur{display:inline-block;width:.58em;height:1.15em;background:var(--acc);vertical-align:-.2em;margin-left:.12em;transition:background-color .3s;animation:blink 1.1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 .path,.path[data-s=customerio],.path[data-s=recipe]{--acc:var(--blue)}
-.path[data-s=how-i-lead]{--acc:var(--orange)}.path[data-s=vidhub]{--acc:var(--blue)}
+.path[data-s=leadership]{--acc:var(--orange)}.path[data-s=vidhub]{--acc:var(--blue)}
 .path[data-s=vidyard],.path[data-s=references]{--acc:var(--green)}
 .path[data-s=side-quests],.path[data-s=before-all-that]{--acc:var(--yellow)}
 .path[data-s=contact]{--acc:var(--orange)}
@@ -107,7 +107,7 @@ main>.said{padding-bottom:0}main>.past{padding-top:clamp(48px,5vw,76px)}main>.pa
 .own .half{height:auto;padding:clamp(14px,2.2vw,32px)}.own .half img{width:100%}
 .own{align-items:center;--acc:var(--blue)}.own h3{margin-top:0;font-size:clamp(24px,2.3vw,34px)}.own p{margin-top:.9em}
 /* how I lead */
-#how-i-lead h2 span{color:var(--soft);margin-left:.25em}
+#leadership h2 span{color:var(--soft);margin-left:.25em}
 .lead{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 .lead li{flex:1 1 0;display:flex;flex-direction:column;justify-content:space-between;gap:36px;min-height:clamp(280px,25vw,350px);padding:clamp(18px,1.8vw,28px);background:var(--yellow-mat)}
 .lead li:nth-child(2){background:var(--orange-mat)}.lead li:nth-child(3){background:var(--green-mat)}.lead li:nth-child(4){background:var(--blue-mat)}
@@ -216,7 +216,7 @@ h2 s{color:var(--soft);text-decoration-thickness:.07em}
  h1{margin-top:52px}
  .fix{grid-template-columns:minmax(0,1fr)}.mail{border-left:0;border-top:1px solid var(--rule)}.act{flex-wrap:wrap}.act button{width:100%}
  .cap,.two,.dumb,.lists,.rec li,.said,.lead{grid-template-columns:minmax(0,1fr)}
- .lead li{min-height:0;gap:14px;padding:22px 20px 24px}#how-i-lead h2 span{display:block;margin:.15em 0 0}
+ .lead li{min-height:0;gap:14px;padding:22px 20px 24px}#leadership h2 span{display:block;margin:.15em 0 0}
  .half{height:auto}.half img{width:150%}.own{gap:22px}
  .cols{grid-template-columns:minmax(0,1fr)}.links{margin-top:-18px}
 }
@@ -285,7 +285,7 @@ h2 s{color:var(--soft);text-decoration-thickness:.07em}
   </div>
 </section>
 
-<section id="how-i-lead">
+<section id="leadership">
   <h2>How I lead <span>Work hard, play hard.</span></h2>
   <ul class="lead">
     <li class="on"><h3>Bring joy to everything</h3><p>Even migrations. Moving 1000s of files from Ember to React isn’t fun. Jeopardy is. So I put them together.</p></li>
@@ -481,7 +481,7 @@ h2 s{color:var(--soft);text-decoration-thickness:.07em}
 (function(){
   // The path at the top types out the section you're in, and the address bar follows, so any section can be shared.
   const bar=document.getElementById('path'),seg=document.getElementById('seg'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,
-    parts=['customerio','vidyard','vidhub','how-i-lead','side-quests','recipe','references','before-all-that','contact'].map(i=>document.getElementById(i));
+    parts=['customerio','vidyard','vidhub','leadership','side-quests','recipe','references','before-all-that','contact'].map(i=>document.getElementById(i));
   let want='',timer=0,held=null;
   // Jump straight to a section and it keeps its name until you scroll, even if it's a short one.
   const hold=h=>{const t=h.length>1&&document.getElementById(h.slice(1));held=t?{t,p:parts.find(p=>p.contains(t))}:null};
@@ -506,7 +506,7 @@ h2 s{color:var(--soft);text-decoration-thickness:.07em}
 (function(){
   // Press / and type where you want to go. Tab or Enter takes the suggestion.
   const $=i=>document.getElementById(i),box=$('jump'),hint=$('hint'),bar=$('path'),
-    places=['customerio','design-studio','fix-with-agent','vidyard','vidhub','how-i-lead','side-quests','recipe','references','before-all-that','contact','travel'];
+    places=['customerio','design-studio','fix-with-agent','vidyard','vidhub','leadership','side-quests','recipe','references','before-all-that','contact','travel'];
   const clean=()=>box.value.toLowerCase().replace(/^[#/]+/,'').trim().replace(/[\s._]+/g,'-');
   const best=()=>{const v=clean();return v?places.find(p=>p.startsWith(v))||places.find(p=>p.includes(v)):''};
   function draw(){const v=clean(),b=best();box.style.width=Math.max(1,box.value.length)+'ch';
