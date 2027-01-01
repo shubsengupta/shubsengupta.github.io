@@ -23,7 +23,7 @@
 - Dialed: an iPhone app for dialing in espresso and keeping notes.
 
 ## Elsewhere
-- [Places he has travelled to](https://shub.ca/travel.html): 34 so far.
+- [Places he has travelled to](https://shub.ca/travel): 34 so far.
 
 ## Contact
 - Email: shub.sengupta@gmail.com
