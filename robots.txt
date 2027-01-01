@@ -1,0 +1,6 @@
+# Search engines, AI search and agents are all welcome.
+User-agent: *
+Content-Signal: search=yes, ai-input=yes
+Allow: /
+
+Sitemap: https://shub.ca/sitemap.xml

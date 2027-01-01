@@ -3,16 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Shub Sengupta</title>
-<meta name="description" content="Shub Sengupta leads teams that love what they build, and builds alongside them. Engineering Manager at Customer.io, in Kitchener-Waterloo.">
+<title>Shub Sengupta - Engineering Manager at Customer.io</title>
+<meta name="description" content="Engineering Manager at Customer.io in Kitchener-Waterloo. Shub Sengupta leads the Design Studio and Frontend Platform teams, and builds AI products alongside them.">
+<link rel="canonical" href="https://shub.ca/">
+<link rel="preload" href="art/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="art/commit-mono.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="favicon.ico?v=6" sizes="32x32">
 <link rel="icon" href="icon.svg?v=5" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=5">
-<meta property="og:title" content="Shub Sengupta">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://shub.ca/">
+<meta property="og:site_name" content="Shub Sengupta">
+<meta property="og:title" content="Shub Sengupta, Engineering Manager at Customer.io">
 <meta property="og:description" content="I lead teams that love what they build, and build alongside them.">
 <meta property="og:image" content="https://shub.ca/art/share-2.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Shub Sengupta leads teams that love what they build, and builds alongside them.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="text/markdown" href="llms.txt" title="Plain-text version for agents">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Shub Sengupta","url":"https://shub.ca","jobTitle":"Engineering Manager","worksFor":{"@type":"Organization","name":"Customer.io","url":"https://customer.io"},"address":{"@type":"PostalAddress","addressLocality":"Kitchener-Waterloo","addressCountry":"CA"},"email":"mailto:shub.sengupta@gmail.com","sameAs":["https://www.linkedin.com/in/shubs/","https://github.com/shubsengupta","https://x.com/shubsengupta"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","url":"https://shub.ca/","dateModified":"2027-01-01","mainEntity":{"@type":"Person","@id":"https://shub.ca/#shub","name":"Shub Sengupta","url":"https://shub.ca/","image":"https://shub.ca/art/shub-small.jpg","jobTitle":"Engineering Manager","description":"Engineering Manager at Customer.io, leading the Content (Design Studio) and Frontend Platform teams. Co-founded Vidhub and ran it as CEO.","knowsAbout":["Engineering management","Building products with AI","AI agents","Email marketing software","Frontend platforms"],"worksFor":{"@type":"Organization","name":"Customer.io","url":"https://customer.io"},"address":{"@type":"PostalAddress","addressLocality":"Kitchener-Waterloo","addressCountry":"CA"},"email":"mailto:shub.sengupta@gmail.com","sameAs":["https://www.linkedin.com/in/shubs/","https://github.com/shubsengupta","https://x.com/shubsengupta"]}}</script>
 <style>
 @font-face{font-family:"Instrument Sans";src:url(art/instrument-sans.woff2) format("woff2");font-weight:400 700;font-stretch:75% 100%;font-display:swap}
 @font-face{font-family:"Commit Mono";src:url(art/commit-mono.woff2) format("woff2");font-display:swap}
@@ -51,7 +61,7 @@ mark{color:inherit;background:linear-gradient(var(--mk,#a9d6eb),var(--mk,#a9d6eb
 .intro{font-size:clamp(19px,1.7vw,25px);line-height:1.42;max-width:35em;padding-bottom:clamp(48px,6vw,92px)}
 h2{font-size:clamp(26px,2.7vw,40px);line-height:1.05;margin-bottom:clamp(24px,2.8vw,40px)}
 h3{font-size:clamp(21px,1.6vw,24px);line-height:1.12;letter-spacing:-.015em}
-small,.lab,.older,.old span,.said footer,.links,.end,.act p,.mail dl,.try .say{font-family:var(--mono);font-size:14.5px;letter-spacing:-.01em;color:var(--soft)}
+small,.lab,.older,.said footer,.links,.end,.act p,.mail dl,.try .say{font-family:var(--mono);font-size:14.5px;letter-spacing:-.01em;color:var(--soft)}
 /* sections, divided by full-width hairlines */
 main>section{padding:clamp(56px,6.5vw,100px) 0}
 main>.work{padding:0}
@@ -60,6 +70,7 @@ main>.work{padding:0}
 .item+.item,.two,main>section+section,.hi{position:relative}
 .item+.item:before,.two:before,main>section+section:before,.hi:before{content:"";position:absolute;top:0;left:calc(50% - 50vw);width:100vw;border-top:1px solid var(--rule)}
 main>.said{padding-bottom:0}main>.past{padding-top:clamp(48px,5vw,76px)}main>.past:before{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* work: each project sits on its own colour */
 .shot{overflow:hidden}
 .shot img{width:100%}
@@ -137,10 +148,8 @@ h2 s{color:var(--soft);text-decoration-thickness:.07em}
 .lists{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);margin-top:clamp(36px,4vw,60px)}
 .dumb blockquote{font:400 clamp(17px,1.55vw,22px)/1.55 var(--mono);letter-spacing:-.02em;text-wrap:pretty}
 .lab{margin-bottom:.8em}
-.after{margin-top:1.3em;max-width:34em}
 .old{list-style:none;padding:0;margin-top:.7em}
-.old li{padding:.8em 0;border-top:1px solid var(--rule);display:grid;grid-template-columns:4em 1fr;gap:12px}
-.old span{padding-top:.2em}
+.old li{padding:.8em 0;border-top:1px solid var(--rule)}
 /* try letmepee */
 .try{display:grid;gap:22px}
 .try .say{margin-top:.4em;min-height:2.8em;line-height:1.4}
@@ -181,7 +190,6 @@ h2 s{color:var(--soft);text-decoration-thickness:.07em}
 .rec p{font-size:clamp(18px,1.5vw,22px);line-height:1.4;max-width:30em}
 .fn{position:relative;display:inline-block}
 .fn button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:help;text-decoration:underline dotted 2px;text-underline-offset:.22em}
-.fn button:after{content:"*";margin-left:.05em}
 .fn button:hover,.fn.open button{background:#a9d6eb}
 .fn [role=tooltip]{position:absolute;left:0;bottom:calc(100% + 8px);width:max-content;max-width:min(17em,calc(100vw - 110px));background:var(--ink);color:#fff;font-size:16px;line-height:1.35;padding:.7em .9em;visibility:hidden;opacity:0;transition:opacity .15s;z-index:2}
 .fn button:focus-visible+[role=tooltip],.fn.open [role=tooltip]{visibility:visible;opacity:1}
@@ -202,10 +210,8 @@ h2 s{color:var(--soft);text-decoration-thickness:.07em}
 /* contact */
 .hi{--acc:var(--orange);padding:clamp(56px,6vw,92px) 0 28px}
 .hi h2{font-size:clamp(30px,3.9vw,60px);line-height:1.12;max-width:14em;margin:0}
-.hi mark{--mk:#cfe4ee}
-.cols{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:40px clamp(28px,5vw,80px);margin-top:clamp(44px,5vw,80px);align-items:start}
+.cols{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:40px clamp(28px,5vw,80px);margin-top:clamp(26px,3vw,44px);align-items:start}
 .cols img{width:clamp(96px,8.5vw,124px);border-radius:50%}
-.cols h3{margin-bottom:.5em}
 .cols p{max-width:28em;color:var(--soft)}
 .links{list-style:none;padding:0;color:var(--ink)}
 .links li+li{margin-top:.55em}
@@ -238,9 +244,10 @@ h2 s{color:var(--soft);text-decoration-thickness:.07em}
 
 <main class="wrap">
 <section class="work">
+  <h2 class="sr">Selected work at Customer.io, Vidyard and Vidhub</h2>
   <div id="customerio">
   <article class="item" id="design-studio">
-    <div class="shot ds"><picture><source media="(max-width:760px)" srcset="art/design-studio-phone.jpg"><img src="art/design-studio.jpg" width="2200" height="1238" alt="The Design Studio editor, open on an email about walking your dog, with a pug on a bench"></picture></div>
+    <div class="shot ds"><picture><source media="(max-width:760px)" srcset="art/design-studio-phone.webp"><img src="art/design-studio.webp" srcset="art/design-studio-1300.webp 1300w, art/design-studio.webp 2200w" sizes="(max-width:1360px) 90vw, 1170px" width="2200" height="1238" fetchpriority="high" alt="The Design Studio editor, open on an email about walking your dog, with a pug on a bench"></picture></div>
     <div class="cap">
       <div><h3>Design Studio</h3><small>Customer.io, 2025 to now</small></div>
       <div><p>Customer.io’s Design Studio is where marketing teams design, write and test their emails. In 2026, our team took it from beta to the default editor, where marketers and developers alike can build with AI, visual blocks or code. I built the part that teaches the agent your brand, so your emails don’t sound like everyone else’s. <a href="https://customer.io/platform/design-studio">Learn more</a></p></div>
@@ -265,19 +272,19 @@ h2 s{color:var(--soft);text-decoration-thickness:.07em}
 
   <div class="two" id="vidyard">
     <article class="ga">
-      <div class="shot half g"><img src="art/campaigns.jpg" width="1279" height="909" loading="lazy" alt="Vidyard Campaigns, listing videos made for Jeff, Bill and John"></div>
+      <div class="shot half g"><img src="art/campaigns.webp" width="1279" height="909" loading="lazy" alt="Vidyard Campaigns, listing videos made for Jeff, Bill and John"></div>
       <h3>Campaigns and Video Agent</h3><small>Vidyard, 2025</small>
       <p>Vidyard helps sales teams reach people with video, but you can only record so many in a day. So we used AI to make them for you, in your likeness. Jeff, Bill and John each get their own, and so does everyone else on your list. I led the engineering. <a href="https://www.vidyard.com/products/video-agent/">Learn more</a></p>
     </article>
     <article class="ya">
-      <div class="shot half y"><img src="art/prospector.jpg" width="1321" height="760" loading="lazy" alt="Vidyard Prospector, with a queue of emails scheduled to go out tomorrow at noon"></div>
+      <div class="shot half y"><img src="art/prospector.webp" width="1321" height="760" loading="lazy" alt="Vidyard Prospector, with a queue of emails scheduled to go out tomorrow at noon"></div>
       <h3>Prospector</h3><small>Vidyard, 2023</small>
       <p>Prospecting is the time-intensive part of sales: finding people, then writing to every one of them. Prospector did both, and you just had to deal with the best part: warm leads writing back. It was Vidyard’s first LLM product, and my team built it and took it to market. <a href="https://www.businesswire.com/news/home/20231004098147/en/Vidyard-Unveils-AI-Powered-Sales-Assistant-to-Fully-Automate-Personalized-Prospecting">Read the launch</a></p>
     </article>
   </div>
 
   <div class="two own" id="vidhub">
-    <div class="shot half b"><img src="art/vidhub-player.jpg" width="1770" height="940" loading="lazy" alt="Vidhub: a video with a comment from Adam Zmenak pinned to four seconds of it, and a reply being typed"></div>
+    <div class="shot half b"><img src="art/vidhub-player.webp" width="1200" height="637" loading="lazy" alt="Vidhub: a video with a comment from Adam Zmenak pinned to four seconds of it, and a reply being typed"></div>
     <div>
       <h3>Vidhub</h3><small>Co-founder and CEO, 2012 to 2020</small>
       <p>My startup. SoundCloud comments meets Google Docs, but for video: click the exact second you mean and say what’s wrong with it. I <span style="white-space:nowrap">co-founded</span> it and ran it for almost eight years. Studios, companies and classrooms used it, including Fortune 500s like Intel and Mattel, and schools like the University of Illinois, Wilfrid Laurier University and the University of Ottawa. <a href="https://www.producthunt.com/posts/vidhub">See it on Product Hunt</a></p>
@@ -288,7 +295,7 @@ h2 s{color:var(--soft);text-decoration-thickness:.07em}
 <section id="leadership">
   <h2>How I lead <span>Work hard, play hard.</span></h2>
   <ul class="lead">
-    <li class="on"><h3>Bring joy to everything</h3><p>Even migrations. Moving 1000s of files from Ember to React isn’t fun. Jeopardy is. So I put them together.</p></li>
+    <li class="on"><h3>Bring joy to everything</h3><p>From alerting to migrations, even the tedious parts of software can be fun. We turned our move from Ember to React into a game of Jeopardy.</p></li>
     <li><h3>Be on the team, not above it</h3><p>Especially today, you can’t lead without knowing how things work. I ship code and stay close to the ground, which helps me make better calls for the team.</p></li>
     <li><h3>Learn together</h3><p>The landscape changes too quickly for anyone to keep up alone. So we learn something and share it every day, me included.</p></li>
     <li><h3>Rethink what’s possible</h3><p>A lot of what used to be too hard or too slow isn’t anymore. So we go after bigger problems, and challenge each other on what we assume can’t be done.</p></li>
@@ -309,26 +316,25 @@ h2 s{color:var(--soft);text-decoration-thickness:.07em}
     </div>
     <div>
       <p class="lab"><a href="https://x.com/shubsengupta/status/2095878178841522283">letmepee</a>, 2026. Prompting before the caffeine kicks in:</p>
-      <blockquote>“can you make me a mac app called letmepee that is a toggle from the menu bar, and when you toggle it on, it sets the volume to loud and will make an annoying alarm noise when the mac is moved? it’s for if i need to pee while in a cafe so i can leave it unattended with this on”</blockquote>
-      <p class="after">Eleven minutes later, it did. Sirens, air horns, and Touch ID to make it stop.</p>
+      <blockquote>“Can you make me a Mac app called letmepee? It’s a toggle in the menu bar. When it’s on, turn the volume up loud and sound an annoying alarm if the Mac moves. It’s for when I’m at a cafe, need to pee, and have to leave my laptop unattended.”</blockquote>
     </div>
   </div>
   <div class="lists">
     <div>
-      <p class="older">More projects</p>
+      <p class="older">More things with AI</p>
       <ul class="old">
-        <li><span>2026</span><div>Embardy, a Jeopardy game for our move from Ember to React. It helped gamify a tedious migration and get buy-in across the company</div></li>
-        <li><span>2026</span><div>Dialed, a field guide for espresso: an iPhone app for dialing in and keeping notes</div></li>
-        <li><span>2026</span><div>~25 Claude Code skills that do the tedious parts of managing: weekly reports, bug sweeps, chasing tickets</div></li>
-        <li><span>2026</span><div>My first open source contribution, <a href="https://github.com/harttle/liquidjs/pull/1029">a bug fix in liquidjs</a></div></li>
+        <li><div>Embardy, a Jeopardy game for our move from Ember to React. It helped gamify a tedious migration and get buy-in across the company</div></li>
+        <li><div>Dialed, a field guide for espresso: an iPhone app for dialing in and keeping notes</div></li>
+        <li><div>~25 Claude Code skills that do the tedious parts of managing: weekly reports, bug sweeps, chasing tickets</div></li>
+        <li><div>My first open source contribution, <a href="https://github.com/harttle/liquidjs/pull/1029">a bug fix in liquidjs</a></div></li>
       </ul>
     </div>
     <div>
       <p class="older">Also some made pre-AI, with a lot more caffeine and less sleep</p>
       <ul class="old">
-        <li><span>2015</span><div><a href="https://github.com/shubsengupta/air-chat">Air Chat</a>, live streaming that could tell if the comments were turning on you</div></li>
-        <li><span>2014</span><div><a href="https://github.com/shubsengupta/sunrise">Sunrise</a>, an alarm clock that put you on video with someone else who’d just woken up</div></li>
-        <li><span>2014</span><div>Air Guitar, played with an armband and a phone. It won Top Myo Hack at PennApps</div></li>
+        <li><div><a href="https://github.com/shubsengupta/air-chat">Air Chat</a>, live streaming that could tell if the comments were turning on you</div></li>
+        <li><div><a href="https://github.com/shubsengupta/sunrise">Sunrise</a>, an alarm clock that put you on video with someone else who’d just woken up</div></li>
+        <li><div>Air Guitar, played with an armband and a phone. It won Top Myo Hack at PennApps</div></li>
       </ul>
     </div>
   </div>
@@ -337,8 +343,8 @@ h2 s{color:var(--soft);text-decoration-thickness:.07em}
 <section id="recipe">
   <h2>My recipe for building with AI</h2>
   <ul class="rec">
-    <li><b>Sample</b><p>Try <span class="fn"><button type="button" aria-describedby="fn2">new models</button><span role="tooltip" id="fn2">Right now: Claude Code, Codex, Gemini and a pile of open source models. So, everything.</span></span>, providers and techniques, fast and often. Keep the ones that earn a spot on the menu.</p></li>
-    <li><b>Cook</b><p>Ship. <span class="fn"><button type="button" aria-describedby="fn1">A lot.</button><span role="tooltip" id="fn1">540 pull requests merged and 3,420 prompts in 2026, while managing.</span></span> Then refine it. Serve the staples alongside the experiments.</p></li>
+    <li><b>Sample</b><p>Try <span class="fn"><button type="button" aria-describedby="fn2">new models</button><span role="tooltip" id="fn2">Right now, mostly Claude, ChatGPT, and Gemini.</span></span>, providers and techniques, fast and often. Keep the ones that earn a spot on the menu.</p></li>
+    <li><b>Cook</b><p>Ship. <span class="fn"><button type="button" aria-describedby="fn1">A lot.</button><span role="tooltip" id="fn1">540 pull requests merged and 3,420 prompts in 2026.</span></span> Then refine it. Serve the staples alongside the specials.</p></li>
     <li><b>Taste</b><p>Dogfood, and know your audience. Then add the finishing touch that really sets it off.</p></li>
   </ul>
 </section>
@@ -355,11 +361,10 @@ h2 s{color:var(--soft);text-decoration-thickness:.07em}
 
 <section class="hi" id="contact">
   <div class="wrap">
-    <h2>AI made it easy to make things fast. It still takes <mark>taste</mark> to make them well.</h2>
+    <h2>Let’s chat</h2>
     <div class="cols">
-      <img src="art/shub-small.jpg" width="480" height="480" loading="lazy" alt="Shub Sengupta, smiling, in a dark green T-shirt">
+      <img src="art/shub-small.webp" width="256" height="256" loading="lazy" alt="Shub Sengupta, smiling, in a dark green T-shirt">
       <div>
-        <h3>Let’s chat</h3>
         <p>I’d love to collab on how to lead, and be part of, teams that cook with AI. I’m also always up for talking espresso, travel and cars.</p>
       </div>
       <ul class="links">

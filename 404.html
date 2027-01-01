@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Nothing here - Shub Sengupta</title>
+<link rel="icon" href="/favicon.ico?v=6" sizes="32x32">
+<link rel="icon" href="/icon.svg?v=5" type="image/svg+xml">
+<style>
+@font-face{font-family:"Instrument Sans";src:url(/art/instrument-sans.woff2) format("woff2");font-weight:400 700;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:"Commit Mono";src:url(/art/commit-mono.woff2) format("woff2");font-display:swap}
+*{margin:0;box-sizing:border-box}
+body{min-height:100vh;display:grid;align-content:center;gap:20px;padding:clamp(20px,6vw,96px);background:#f7f9fa;color:#14253a;font:400 18px/1.5 "Instrument Sans",system-ui,sans-serif}
+p{font-family:"Commit Mono",ui-monospace,monospace;font-size:15px;overflow-wrap:anywhere}
+h1{font-stretch:92%;font-weight:500;font-size:clamp(38px,6vw,84px);line-height:1.08;letter-spacing:-.035em}
+a{color:inherit;text-decoration-color:#bf4a17;text-underline-offset:.2em}
+i{display:inline-block;width:.58em;height:1.15em;background:#1f6f9e;vertical-align:-.2em;margin-left:.12em;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){i{animation:none}}
+</style>
+</head>
+<body>
+<p>shub.ca/<span id="w"></span><i></i></p>
+<h1>Nothing here.</h1>
+<div><a href="/">Back to shub.ca</a></div>
+<script>try{document.getElementById('w').textContent=decodeURIComponent(location.pathname.slice(1)).slice(0,80)}catch(e){}</script>
+</body>
+</html>
