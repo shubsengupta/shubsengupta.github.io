@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Places I’ve been - Shub Sengupta</title>
 <meta name="description" content="34 countries Shub Sengupta has visited, all of them north of the equator.">
-<link rel="icon" href="favicon.ico?v=4" sizes="32x32">
-<link rel="icon" href="icon.svg?v=3" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
+<link rel="icon" href="favicon.ico?v=6" sizes="32x32">
+<link rel="icon" href="icon.svg?v=5" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=5">
 <meta property="og:title" content="34 countries so far, and somehow never crossed the equator">
 <meta property="og:description" content="Everywhere Shub Sengupta has travelled to, on a map.">
 <meta property="og:image" content="https://shub.ca/art/share-2.jpg">
@@ -40,9 +40,9 @@ img{display:block;max-width:100%;height:auto}
 .cur{display:inline-block;width:.58em;height:1.15em;background:var(--acc);vertical-align:-.2em;margin-left:.12em;transition:background-color .3s;animation:blink 1.1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 .path,.path[data-s=customerio],.path[data-s=recipe]{--acc:var(--blue)}
-.path[data-s=vidyard],.path[data-s=kind-words]{--acc:var(--green)}
+.path[data-s=vidyard],.path[data-s=references]{--acc:var(--green)}
 .path[data-s=side-quests],.path[data-s=before-all-that]{--acc:var(--yellow)}
-.path[data-s=lets-chat]{--acc:var(--orange)}
+.path[data-s=contact]{--acc:var(--orange)}
 h1{font-size:clamp(38px,5.5vw,84px);line-height:1.08;letter-spacing:-.035em;margin:clamp(64px,9vw,136px) 0 clamp(24px,2.4vw,36px);max-width:13.5em}
 mark{color:inherit;background:linear-gradient(var(--mk,#a9d6eb),var(--mk,#a9d6eb)) 0 58%/100% 88% no-repeat;padding:0 .07em;margin:0 -.01em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 
@@ -134,5 +134,6 @@ svg{display:block;width:100%;height:100%;overflow:visible}
   addEventListener('keydown',e=>{if(e.key==='Escape'&&cur>=0)go(-1)});
 })();
 </script>
+<script src="blink.js" defer></script>
 </body>
 </html>

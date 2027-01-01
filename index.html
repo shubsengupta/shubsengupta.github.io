@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Shub Sengupta</title>
 <meta name="description" content="Shub Sengupta leads teams that love what they build, and builds alongside them. Engineering Manager at Customer.io, in Kitchener-Waterloo.">
-<link rel="icon" href="favicon.ico?v=4" sizes="32x32">
-<link rel="icon" href="icon.svg?v=3" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
+<link rel="icon" href="favicon.ico?v=6" sizes="32x32">
+<link rel="icon" href="icon.svg?v=5" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=5">
 <meta property="og:title" content="Shub Sengupta">
 <meta property="og:description" content="I lead teams that love what they build, and build alongside them.">
 <meta property="og:image" content="https://shub.ca/art/share-2.jpg">
@@ -43,9 +43,9 @@ img{display:block;max-width:100%;height:auto}
 @keyframes blink{50%{opacity:0}}
 .path,.path[data-s=customerio],.path[data-s=recipe]{--acc:var(--blue)}
 .path[data-s=how-i-lead]{--acc:var(--orange)}.path[data-s=vidhub]{--acc:var(--blue)}
-.path[data-s=vidyard],.path[data-s=kind-words]{--acc:var(--green)}
+.path[data-s=vidyard],.path[data-s=references]{--acc:var(--green)}
 .path[data-s=side-quests],.path[data-s=before-all-that]{--acc:var(--yellow)}
-.path[data-s=lets-chat]{--acc:var(--orange)}
+.path[data-s=contact]{--acc:var(--orange)}
 h1{font-size:clamp(38px,5.5vw,84px);line-height:1.08;letter-spacing:-.035em;margin:clamp(64px,9vw,136px) 0 clamp(24px,2.4vw,36px);max-width:13.5em}
 mark{color:inherit;background:linear-gradient(var(--mk,#a9d6eb),var(--mk,#a9d6eb)) 0 58%/100% 88% no-repeat;padding:0 .07em;margin:0 -.01em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .intro{font-size:clamp(19px,1.7vw,25px);line-height:1.42;max-width:35em;padding-bottom:clamp(48px,6vw,92px)}
@@ -343,7 +343,7 @@ h2 s{color:var(--soft);text-decoration-thickness:.07em}
   </ul>
 </section>
 
-<section class="said" id="kind-words">
+<section class="said" id="references">
   <blockquote><p>“I often reference my experience with Shub as the gold standard.”</p><footer>Sofia Soledad Loureiro, Sr. Product Designer</footer></blockquote>
   <blockquote><p>“He quickly cuts through noise to make smart decisions.”</p><footer>Isaac Winters, Sr. Product Manager at PagerDuty</footer></blockquote>
 </section>
@@ -353,7 +353,7 @@ h2 s{color:var(--soft);text-decoration-thickness:.07em}
 </section>
 </main>
 
-<section class="hi" id="lets-chat">
+<section class="hi" id="contact">
   <div class="wrap">
     <h2>AI made it easy to make things fast. It still takes <mark>taste</mark> to make them well.</h2>
     <div class="cols">
@@ -481,14 +481,19 @@ h2 s{color:var(--soft);text-decoration-thickness:.07em}
 (function(){
   // The path at the top types out the section you're in, and the address bar follows, so any section can be shared.
   const bar=document.getElementById('path'),seg=document.getElementById('seg'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,
-    parts=['customerio','vidyard','vidhub','how-i-lead','side-quests','recipe','kind-words','before-all-that','lets-chat'].map(i=>document.getElementById(i));
-  let want='',timer=0;
+    parts=['customerio','vidyard','vidhub','how-i-lead','side-quests','recipe','references','before-all-that','contact'].map(i=>document.getElementById(i));
+  let want='',timer=0,held=null;
+  // Jump straight to a section and it keeps its name until you scroll, even if it's a short one.
+  const hold=h=>{const t=h.length>1&&document.getElementById(h.slice(1));held=t?{t,p:parts.find(p=>p.contains(t))}:null};
+  ['wheel','touchmove','keydown'].forEach(e=>addEventListener(e,()=>held=null,{passive:true}));
+  addEventListener('hashchange',e=>{hold(new URL(e.newURL).hash);look()});hold(location.hash);
   function type(){const t=seg.textContent;if(t===want){timer=0;return}
     const on=want.startsWith(t);seg.textContent=on?want.slice(0,t.length+1):t.slice(0,-1);timer=setTimeout(type,on?34:14)}
   function look(){
     const line=innerHeight*.45,end=scrollY>0&&scrollY+innerHeight>document.documentElement.scrollHeight-4;let at=null;
     for(const p of parts)if(p.getBoundingClientRect().top<line||end)at=p;
     if(scrollY<8&&!end)at=null;
+    if(held&&held.p&&Math.abs(held.t.getBoundingClientRect().top-52)<6)at=held.p;
     const hash=at?'#'+at.id:'';if(hash===want)return;
     want=hash;bar.dataset.s=at?at.id:'';if(at)seg.href=hash;else seg.removeAttribute('href');
     if(calm)seg.textContent=want;else if(!timer)type();
@@ -501,14 +506,14 @@ h2 s{color:var(--soft);text-decoration-thickness:.07em}
 (function(){
   // Press / and type where you want to go. Tab or Enter takes the suggestion.
   const $=i=>document.getElementById(i),box=$('jump'),hint=$('hint'),bar=$('path'),
-    places=['customerio','design-studio','fix-with-agent','vidyard','vidhub','how-i-lead','side-quests','recipe','kind-words','before-all-that','lets-chat','travel'];
+    places=['customerio','design-studio','fix-with-agent','vidyard','vidhub','how-i-lead','side-quests','recipe','references','before-all-that','contact','travel'];
   const clean=()=>box.value.toLowerCase().replace(/^[#/]+/,'').trim().replace(/[\s._]+/g,'-');
   const best=()=>{const v=clean();return v?places.find(p=>p.startsWith(v))||places.find(p=>p.includes(v)):''};
   function draw(){const v=clean(),b=best();box.style.width=Math.max(1,box.value.length)+'ch';
     hint.textContent=!v?'where to?':!b?'  nothing there':b.startsWith(v)?b.slice(v.length):'  '+b}
   function open(){bar.classList.add('jumping');box.hidden=false;box.value='';draw();box.focus()}
   function close(){bar.classList.remove('jumping');box.hidden=true;hint.textContent=''}
-  function go(){const b=best();if(!b)return;close();if(b==='travel')location.href='travel.html';else $(b).scrollIntoView()}
+  function go(){const b=best();if(!b)return;close();if(b==='travel')location.href='travel.html';else if(location.hash==='#'+b)$(b).scrollIntoView();else location.hash=b}
   document.addEventListener('keydown',e=>{if(e.key==='/'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!/^(INPUT|TEXTAREA)$/.test(e.target.tagName)){e.preventDefault();open()}});
   box.addEventListener('input',draw);box.addEventListener('blur',close);
   box.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go()}else if(e.key==='Escape')close();
@@ -516,5 +521,6 @@ h2 s{color:var(--soft);text-decoration-thickness:.07em}
   $('slash').addEventListener('click',open);
 })();
 </script>
+<script src="blink.js" defer></script>
 </body>
 </html>
