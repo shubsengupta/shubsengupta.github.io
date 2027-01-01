@@ -203,8 +203,10 @@ h2 s{color:var(--soft);text-decoration-thickness:.07em}
 #recipe .fn button:hover,#recipe .fn.open button{color:var(--ink)}#recipe .fn [role=tooltip]{background:#fff;color:var(--ink)}
 #recipe :focus-visible{outline-color:#a9d6eb}
 /* people */
-.said{display:grid;grid-template-columns:1fr 1fr;gap:28px var(--gap)}
-.said p{font-size:clamp(20px,1.8vw,27px);line-height:1.25}
+.said{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px var(--gap)}
+@media (max-width:1000px){.said{grid-template-columns:minmax(0,1fr)}}
+.said p{font-size:clamp(18px,1.5vw,22px);line-height:1.4;color:#8996a6;text-wrap:pretty}
+.said strong{font-weight:inherit;color:var(--ink)}
 .said footer{margin-top:.6em}
 .before{max-width:46em}
 /* contact */
@@ -350,8 +352,9 @@ h2 s{color:var(--soft);text-decoration-thickness:.07em}
 </section>
 
 <section class="said" id="references">
-  <blockquote><p>“I often reference my experience with Shub as the gold standard.”</p><footer>Sofia Soledad Loureiro, Sr. Product Designer</footer></blockquote>
-  <blockquote><p>“He quickly cuts through noise to make smart decisions.”</p><footer>Isaac Winters, Sr. Product Manager at PagerDuty</footer></blockquote>
+  <blockquote><p>“I’ve worked with many development/engineering managers, and <strong>I often reference my experience with Shub as the gold standard.</strong> He is a supportive leader, a strong collaborator, and someone I would be so excited to work with again.”</p><footer>Sofia Soledad Loureiro, Sr. Product Designer</footer></blockquote>
+  <blockquote><p>“<strong>Shub has a rare blend of great product sense, strong leadership, and a knack for turning ideas into reality.</strong> He quickly cuts through noise to make smart decisions, keeps teams moving, and always balances technical needs with what’s best for the user.”</p><footer>Isaac Winters, Sr. Product Manager at PagerDuty</footer></blockquote>
+  <blockquote><p>“…his leadership, technical expertise, and determination to get things done. <strong>Shub consistently takes ownership to find creative solutions to complex problems</strong> and possesses a breadth and depth of experience not often found in a single individual.”</p><footer>Jason Shim, CTO at Volunteer Canada</footer></blockquote>
 </section>
 
 <section class="past" id="before-all-that">
