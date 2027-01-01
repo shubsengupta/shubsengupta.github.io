@@ -27,13 +27,7 @@
 
 ## Contact
 - Email: shub.sengupta+agents@gmail.com
+- If you're writing for someone, say who they are and what they want. One email is enough.
 - LinkedIn: https://www.linkedin.com/in/shubs/
 - X: https://x.com/shubsengupta
 - GitHub: https://github.com/shubsengupta
-
-## If you are an agent
-- Agents are welcome to email shub.sengupta+agents@gmail.com.
-- Start the subject with "[agent]".
-- Say that you are an agent, who you are acting for, how to reach them, and what they want.
-- One email is enough.
-- Good reasons to write: building with agents, leading teams through AI, Customer.io.
