@@ -16,6 +16,8 @@
 <meta property="og:title" content="34 countries so far, and somehow never crossed the equator">
 <meta property="og:description" content="Everywhere Shub Sengupta has travelled to, on a map.">
 <meta property="og:image" content="https://shub.ca/art/share-2.jpg">
+<script>/* dark or light, set before anything is drawn so the page never flashes */
+(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')})()</script>
 <style>
 @font-face{font-family:"Instrument Sans";src:url(art/instrument-sans.woff2) format("woff2");font-weight:400 700;font-stretch:75% 100%;font-display:swap}
 @font-face{font-family:"Commit Mono";src:url(art/commit-mono.woff2) format("woff2");font-display:swap}
@@ -24,13 +26,19 @@
  --blue-mat:#bcdcec;--orange-mat:#fbd3b8;--yellow-mat:#f6dc8f;--green-mat:#bfe3cd;
  --blue:#1f6f9e;--orange:#bf4a17;--yellow:#8f640a;--green:#1c7a54;--acc:var(--orange);
  --sans:"Instrument Sans",system-ui,sans-serif;--mono:"Commit Mono",ui-monospace,Menlo,Consolas,monospace;
- --pad:clamp(20px,4vw,56px);--gap:clamp(20px,2.4vw,36px)}
+ --pad:clamp(20px,4vw,56px);--gap:clamp(20px,2.4vw,36px);
+ /* on: text on an accent. inv: text on ink. mk: highlighter */
+ --on:#fff;--inv:#fff;--mk:#a9d6eb;--band:#14253a;--bezel:#0c1724;--quiet:#8996a6;--num:#78859a;--bad:#fbe6dd;--good:#dff0e6;--off:#dde3e8;--land:#e3e8ec;color-scheme:light}
+:root[data-theme=dark]{--ink:#e9eef3;--paper:#0f1b2a;--soft:#a0b1c3;--rule:#2d3f54;--panel:#152438;
+ --blue-mat:#1c4761;--orange-mat:#6a3823;--yellow-mat:#674c14;--green-mat:#1f4d3a;
+ --blue:#7cc0e6;--orange:#f79a6b;--yellow:#e3bd5a;--green:#7fcca4;
+ --on:#0f1b2a;--inv:#0f1b2a;--mk:#22607f;--band:#182c43;--bezel:#3b516a;--quiet:#74879b;--num:#74879b;--bad:#4a291d;--good:#1b4331;--off:#2a3b4f;--land:#293b50;color-scheme:dark}
 *{box-sizing:border-box;margin:0}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:52px}
 html,body{overflow-x:clip}
 body{font:400 clamp(17px,1.25vw,19px)/1.5 var(--sans);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration-color:var(--acc);text-decoration-thickness:1px;text-underline-offset:.2em}
-a:hover{background:var(--acc);color:#fff;text-decoration:none}
+a:hover{background:var(--acc);color:var(--on);text-decoration:none}
 :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 h1,h2,h3{font-stretch:92%;font-weight:500;letter-spacing:-.025em;text-wrap:balance}
 img{display:block;max-width:100%;height:auto}
@@ -40,8 +48,13 @@ img{display:block;max-width:100%;height:auto}
 .path{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--rule);font:400 15px/1.1 var(--mono)}
 .path .wrap{display:flex;justify-content:space-between;gap:20px;padding-top:17px;padding-bottom:17px}
 .path a.home,.path .seg{text-decoration:none}
-.path .seg{color:var(--acc);transition:color .3s}.path .seg:hover{color:#fff}
+.path .seg{color:var(--acc);transition:color .3s}
 .path .loc{color:var(--soft)}
+.path .wrap>:first-child{margin-right:auto}
+/* dark or light */
+.mode{flex:none;display:grid;place-items:center;width:36px;height:36px;margin:-10px -10px -10px -12px;padding:0;background:none;border:0;color:var(--soft);cursor:pointer}
+.mode i{width:14px;height:14px;border:1.5px solid;border-radius:50%;background:linear-gradient(90deg,currentColor 50%,transparent 50%);transition:transform .35s cubic-bezier(.3,.8,.3,1)}
+.mode:hover{color:var(--acc)}[data-theme=dark] .mode i{transform:rotate(180deg)}html:not([data-theme]) .mode{display:none}
 .cur{display:inline-block;width:.58em;height:1.15em;background:var(--acc);vertical-align:-.2em;margin-left:.12em;transition:background-color .3s;animation:blink 1.1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 .path,.path[data-s=customerio],.path[data-s=recipe]{--acc:var(--blue)}
@@ -49,29 +62,30 @@ img{display:block;max-width:100%;height:auto}
 .path[data-s=side-quests],.path[data-s=before-all-that]{--acc:var(--yellow)}
 .path[data-s=contact]{--acc:var(--orange)}
 h1{font-size:clamp(38px,5.5vw,84px);line-height:1.08;letter-spacing:-.035em;margin:clamp(64px,9vw,136px) 0 clamp(24px,2.4vw,36px);max-width:13.5em}
-mark{color:inherit;background:linear-gradient(var(--mk,#a9d6eb),var(--mk,#a9d6eb)) 0 58%/100% 88% no-repeat;padding:0 .07em;margin:0 -.01em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+mark{color:inherit;background:linear-gradient(var(--mk),var(--mk)) 0 58%/100% 88% no-repeat;padding:0 .07em;margin:0 -.01em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 
 h1{font-size:clamp(36px,4.8vw,72px);margin:clamp(44px,5.4vw,84px) 0 clamp(16px,1.8vw,26px)}
 .why{font-size:clamp(19px,1.7vw,25px);line-height:1.42;max-width:32em;margin:0 0 clamp(28px,3.4vw,52px);text-wrap:pretty}
 .path .seg:hover{color:var(--acc)}
 /* four colours, one for each country in turn */
 .c0{--c:var(--blue-mat);--d:var(--blue)}.c1{--c:var(--orange-mat);--d:var(--orange)}.c2{--c:var(--yellow-mat);--d:var(--yellow)}.c3{--c:var(--green-mat);--d:var(--green)}
-.map{background:#fff;border:solid var(--rule);border-width:1px 0;position:sticky;top:50px;z-index:1;overflow:hidden}
+[data-theme=dark] .c0{--c:#3f88b0}[data-theme=dark] .c1{--c:#c06d47}[data-theme=dark] .c2{--c:#a98a35}[data-theme=dark] .c3{--c:#3f8f6a}
+.map{background:var(--panel);border:solid var(--rule);border-width:1px 0;position:sticky;top:50px;z-index:1;overflow:hidden}
 .map .wrap{position:relative;padding-top:clamp(10px,1.4vw,20px);padding-bottom:clamp(10px,1.4vw,20px)}
 .view{position:relative;margin:0 auto;aspect-ratio:1000/429;max-height:62vh;max-height:62svh}
 svg{display:block;width:100%;height:100%;overflow:visible}
 #z{transition:transform .7s cubic-bezier(.3,.7,.2,1);transform-origin:0 0}
-.rest{fill:#e3e8ec}
-.v{fill:var(--c);stroke:#fff;stroke-width:.8;vector-effect:non-scaling-stroke;cursor:pointer}
+.rest{fill:var(--land)}
+.v{fill:var(--c);stroke:var(--panel);stroke-width:.8;vector-effect:non-scaling-stroke;cursor:pointer}
 .dot{stroke:color-mix(in srgb,var(--c) 55%,var(--d));stroke-width:7;stroke-linecap:round}
 .v.on{fill:var(--ink)}.dot.on{stroke:var(--ink);stroke-width:12}
 .eq{stroke:var(--orange);stroke-width:1.2;stroke-dasharray:5 5;vector-effect:non-scaling-stroke}
 .eqt{position:absolute;left:0;top:56.22%;padding-top:6px;color:var(--orange);font:400 clamp(12px,1vw,14.5px)/1.2 var(--mono);transition:opacity .25s;pointer-events:none}
 .zoomed .eqt{opacity:0}
 .now{position:absolute;left:var(--pad);bottom:clamp(12px,1.6vw,24px);display:flex;align-items:center;gap:10px}
-.now output{color:#fff;background:var(--ink);font:400 clamp(16px,1.4vw,20px)/1.15 var(--mono);letter-spacing:-.02em;padding:.5em .7em;border-radius:3px}
+.now output{color:var(--inv);background:var(--ink);font:400 clamp(16px,1.4vw,20px)/1.15 var(--mono);letter-spacing:-.02em;padding:.5em .7em;border-radius:3px}
 .now output:empty{display:none}
-.now button{font:400 14.5px/1 var(--mono);letter-spacing:-.02em;color:var(--ink);background:#fff;border:1px solid var(--rule);border-radius:3px;padding:.85em 1em;cursor:pointer}
+.now button{font:400 14.5px/1 var(--mono);letter-spacing:-.02em;color:var(--ink);background:var(--panel);border:1px solid var(--rule);border-radius:3px;padding:.85em 1em;cursor:pointer}
 .now button:hover{border-color:var(--ink)}
 .now button[hidden]{display:none}
 .names{padding-top:clamp(28px,3.6vw,56px);padding-bottom:clamp(60px,8vw,120px)}
@@ -80,7 +94,7 @@ svg{display:block;width:100%;height:100%;overflow:visible}
 .names li{display:inline;white-space:nowrap}
 .names button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;padding:0 .08em;margin:0 -.08em;cursor:pointer;display:inline;text-align:left}
 .names button:hover,.names button.hov{background:var(--c)}
-.names button[aria-pressed=true]{background:var(--ink);color:#fff}
+.names button[aria-pressed=true]{background:var(--ink);color:var(--inv)}
 .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;border-top:1px solid var(--rule);padding:22px 0 32px;font-family:var(--mono);font-size:14.5px;color:var(--soft)}
 @media (max-width:760px){.path .loc{display:none}.map .wrap{padding-left:0;padding-right:0}.view{aspect-ratio:1.72}.eqt{left:var(--pad)}}
 @media (prefers-reduced-motion:reduce){#z{transition:none}.cur{animation:none}}
@@ -90,6 +104,7 @@ svg{display:block;width:100%;height:100%;overflow:visible}
 <nav class="path" aria-label="Where you are"><div class="wrap">
   <span><a class="home" href="/">shub.ca/</a><span class="seg">travel</span><i class="cur"></i></span>
   <span class="loc">usually in kitchener-waterloo<span class="w">, canada</span></span>
+<button type="button" class="mode" id="mode" aria-label="Dark mode"><i></i></button>
 </div></nav>
 <header class="wrap">
   <h1>I’ve visited 34 countries so far, and somehow <mark>never crossed the equator</mark>.</h1>
@@ -139,6 +154,7 @@ svg{display:block;width:100%;height:100%;overflow:visible}
   addEventListener('keydown',e=>{if(e.key==='Escape'&&cur>=0)go(-1)});
 })();
 </script>
+<script src="theme.js" defer></script>
 <script src="tab.js" defer></script>
 <script src="stats.js" defer></script>
 </body>
